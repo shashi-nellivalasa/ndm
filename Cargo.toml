@@ -1,0 +1,17 @@
+[workspace]
+members = ["crates/maglev-core", "src-tauri"]
+resolver = "2"
+
+# reqwest 0.13's `rustls` feature hard-wires rustls-platform-verifier; replaced by Maglev's
+# bundled Mozilla root verifier (`webpki-roots`).
+# librqbit & librqbit-core are vendored for `set_file_priority_order`, `set_ratelimits`, and BEP 19 web seeds.
+[patch.crates-io]
+librqbit = { path = "crates/maglev-core/vendor/librqbit" }
+librqbit-core = { path = "crates/maglev-core/vendor/librqbit-core" }
+rustls-platform-verifier = { path = "crates/maglev-core/vendor/rustls-platform-verifier" }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true

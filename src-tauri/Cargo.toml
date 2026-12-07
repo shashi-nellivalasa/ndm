@@ -1,0 +1,35 @@
+[package]
+name = "maglev-tauri"
+version = "1.4.0"
+description = "Maglev lightweight desktop and mobile downloader (Rust + Tauri + TypeScript)"
+authors = ["Maglev Contributors"]
+license = "GPL-3.0-only"
+edition = "2021"
+
+[lib]
+name = "maglev_tauri_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+maglev-core = { path = "../crates/maglev-core", default-features = false }
+tauri = { version = "2", features = ["unstable"] }
+tauri-plugin-opener = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-clipboard-manager = "2"
+tauri-plugin-notification = "2"
+tokio = { version = "1", features = ["sync", "time", "process", "io-util", "fs", "macros"] }
+futures = { version = "0.3", default-features = false, features = ["std"] }
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "socks"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+parking_lot = "0.13"
+bytes = "1"
+base64 = "0.23"
+ring = "0.17"
+url = "2"
+http = "1"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+tracing = "0.1"
