@@ -72,6 +72,8 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
 
       - name: Install Android SDK packages & NDK
         run: |
@@ -119,7 +121,9 @@ jobs:
       - name: Build Android APK
         env:
           # Android 15 requires 16 KB ELF page alignment for native .so libraries.
-          RUSTFLAGS: '-C link-arg=-Wl,-z,max-page-size=16384'
+          CARGO_TARGET_AARCH64_LINUX_ANDROID_RUSTFLAGS: '-C link-arg=-Wl,-z,max-page-size=16384'
+          CARGO_TARGET_ARMV7_LINUX_ANDROIDEABI_RUSTFLAGS: '-C link-arg=-Wl,-z,max-page-size=16384'
+          CARGO_TARGET_X86_64_LINUX_ANDROID_RUSTFLAGS: '-C link-arg=-Wl,-z,max-page-size=16384'
           GRADLE_OPTS: '-Dorg.gradle.jvmargs=-Xmx3g -XX:MaxMetaspaceSize=512m -Dorg.gradle.daemon=false'
         run: |
           npx tauri android build --apk --ci \
