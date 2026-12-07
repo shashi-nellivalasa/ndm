@@ -12,7 +12,7 @@ use tauri_plugin_opener::OpenerExt;
 
 use crate::state::{
     err_val, ok_empty_val, ok_val, res_unit_val, res_val, run_blocking_envelope, ActiveBlock,
-    AppState, GovernanceConfig, HistoryEntry, ScheduleConfig,
+    AppState, GovernanceConfig, GovernanceState, HistoryEntry, ScheduleConfig,
 };
 
 fn now_ms() -> i64 {

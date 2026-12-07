@@ -320,9 +320,9 @@ pub fn video_sites_cancel(state: State<'_, Arc<AppState>>, read_id: String) -> V
 
 #[tauri::command]
 pub async fn video_sites_status(state: State<'_, Arc<AppState>>) -> Result<Value, String> {
-    let mut meta = load_meta(&state);
     #[cfg(not(target_os = "android"))]
     {
+        let mut meta = load_meta(&state);
         if let Some(ytdlp) = find_ytdlp(&state) {
             if let Ok(out) = tokio::process::Command::new(&ytdlp).arg("--version").output().await {
                 if out.status.success() {
@@ -343,6 +343,7 @@ pub async fn video_sites_status(state: State<'_, Arc<AppState>>) -> Result<Value
     }
     #[cfg(target_os = "android")]
     {
+        let meta = load_meta(&state);
         Ok(json!({
             "version": meta.version,
             "lastCheckAt": meta.last_check_at,
