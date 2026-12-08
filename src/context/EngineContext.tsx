@@ -195,7 +195,7 @@ export function EngineProvider({ children }: { children: ComponentChildren }) {
       try {
         let granted = await isPermissionGranted();
         if (!granted) granted = (await requestPermission()) === 'granted';
-        if (granted) sendNotification({ title: 'Maglev', body: `Downloaded ${ev.name}` });
+        if (granted) sendNotification({ title: 'NDM', body: `Downloaded ${ev.name}` });
       } catch {
         // notification permission unavailable
       }

@@ -334,7 +334,7 @@ export const CAN_DO: readonly string[] = [
 
 export const CANT_DO: readonly string[] = [
   'Change anything without your tap. Every change is a card you confirm.',
-  'Remember earlier chats. Leaving Maglev or tapping Clear ends the chat.',
+  'Remember earlier chats. Leaving NDM or tapping Clear ends the chat.',
   'Know the newest releases from memory. It searches for those.',
   "Tell you a file is safe, or what's legal where you live.",
 ];
@@ -351,8 +351,8 @@ export function capabilitiesFacts(info: { modelName?: string; providerName: stri
     'Each message can use up to 6 model requests, 8 tool calls and 2 cards, only 1 of which can delete.',
     'Tools: search by title, list what is new or popular, look inside a result, list downloads, ask you a question, open a screen, propose an add, propose a change.',
     'The model only sees names, sizes, sharing counts and file lists from the search sources you turned on, and the names of your downloads. It never sees your files.',
-    'Every fact on a card is worked out by Maglev, not the model, and every tool call is checked before it runs.',
-    'Smaller models sometimes answer without searching, make up details in their text, or send a broken tool call. Maglev rejects broken calls; the text can still be wrong.',
+    'Every fact on a card is worked out by NDM, not the model, and every tool call is checked before it runs.',
+    'Smaller models sometimes answer without searching, make up details in their text, or send a broken tool call. NDM rejects broken calls; the text can still be wrong.',
     "OpenRouter's free models are rate limited (about 20 requests a minute, and 50 a day on accounts with less than $10 of credit), and one message can use several requests.",
   ];
 }

@@ -48,7 +48,7 @@ function AppShell() {
       <aside class="nav-rail" aria-label="Primary navigation">
         <div class="nav-brand">
           <MaglevMark height={20} />
-          <span class="brand-wordmark" style={{ fontSize: 16, color: colors.text }}>MAGLEV</span>
+          <span class="brand-wordmark" title="Nexus Download Manager" style={{ fontSize: 16, color: colors.text }}>NDM</span>
         </div>
         {items.map((item) => (
           <button

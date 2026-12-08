@@ -147,8 +147,8 @@ pub async fn openrouter_stream(
             .post(&url)
             .header("Authorization", format!("Bearer {api_key}"))
             .header("Content-Type", "application/json")
-            .header("HTTP-Referer", "https://github.com/Kaos599/Maglev")
-            .header("X-Title", "Maglev")
+            .header("HTTP-Referer", "https://github.com/shashi-nellivalasa/ndm")
+            .header("X-Title", "NDM")
             .json(&payload)
             .send();
 

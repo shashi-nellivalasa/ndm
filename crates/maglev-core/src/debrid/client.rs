@@ -160,7 +160,7 @@ impl Client {
             let Some(ms) = wait else { break };
             if waited + ms > MAX_PACE_WAIT_MS {
                 let mut e = DebridError::unreachable(spec.service).with_retry_after(Some(Duration::from_millis(ms)));
-                e.message = format!("Maglev is spacing out its calls to {}", spec.service.display());
+                e.message = format!("NDM is spacing out its calls to {}", spec.service.display());
                 return Err(e);
             }
             tokio::time::sleep(Duration::from_millis(ms)).await;

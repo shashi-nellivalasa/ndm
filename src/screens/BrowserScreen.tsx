@@ -370,7 +370,7 @@ export function BrowserScreen({ active }: { active: boolean }) {
             </div>
             {found.length === 0 ? (
               <div style={{ color: colors.textMuted, fontSize: 13 }}>
-                Play a video or tap a download link on any page; Maglev captures .m3u8, .mpd, video, audio, and file links here.
+                Play a video or tap a download link on any page; NDM captures .m3u8, .mpd, video, audio, and file links here.
               </div>
             ) : (
               found.map((f) => (
@@ -435,7 +435,7 @@ export function BrowserScreen({ active }: { active: boolean }) {
             <PixelIcon name="browser" size={48} color={colors.accentText} />
             <div class="heading" style={{ fontSize: 16 }}>Ad-blocking browser</div>
             <div style={{ color: colors.textMuted, maxWidth: 420, textAlign: 'center' }}>
-              Blocks ads and trackers using Maglev filter rules, holds pop-ups, and captures HLS/DASH video streams and direct file links.
+              Blocks ads and trackers using NDM filter rules, holds pop-ups, and captures HLS/DASH video streams and direct file links.
             </div>
             <div class="row" style={{ justifyContent: 'center' }}>
               {[

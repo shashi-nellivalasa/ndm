@@ -885,7 +885,7 @@ mod tests {
         assert_eq!(stream_dl_error(StreamError::Unsupported), DlError::StreamUnsupported);
         assert_eq!(
             error_message(DlError::StreamProtected, None),
-            "This stream is protected. Maglev can't save it."
+            "This stream is protected. NDM can't save it."
         );
         assert_eq!(error_message(DlError::MuxFailed, None), "Couldn't join the video and audio. Try again.");
     }

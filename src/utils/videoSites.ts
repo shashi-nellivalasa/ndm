@@ -217,38 +217,38 @@ export interface VideoSiteErrorDetails {
  * and `videoSiteErrorMessage` puts the site in.
  */
 export const VIDEO_SITE_MESSAGES: Record<VideoSiteErrorCode, string> = {
-  SITE_NOT_SUPPORTED: "No video Maglev can read here. Open it in Maglev's browser to find the video.",
+  SITE_NOT_SUPPORTED: "No video NDM can read here. Open it in NDM's browser to find the video.",
   SITE_NEEDS_LOGIN: 'This site only shows this video to people who are signed in.',
   SITE_FAILED: "Couldn't read this video. Try again.",
   /** The page has no video (a picture or text post). Nothing to retry; Maglev's browser can still show the post. */
-  SITE_NO_VIDEO: "There's no video in this post. Open it in Maglev's browser to see it.",
+  SITE_NO_VIDEO: "There's no video in this post. Open it in NDM's browser to see it.",
   /** The page lists video, but none of it is a file Maglev can save. The browser may still find one. */
-  SITE_NO_FORMAT: "The site offers it in a way Maglev can't save yet. Open it in Maglev's browser to look for another copy.",
+  SITE_NO_FORMAT: "The site offers it in a way NDM can't save yet. Open it in NDM's browser to look for another copy.",
   VIDEO_SITES_UNAVAILABLE: "Video sites aren't available in this build.",
   /**
    * The read failed while the copy that came with the app still runs (a fresh install that hasn't reached Wi-Fi yet).
    * The screen offers Update now, which may use mobile data because the person asked for it.
    */
   VIDEO_SITES_OUTDATED:
-    'Video support still runs the version that came with the app, and sites refuse it. Maglev gets the new one by itself on Wi-Fi, or tap Update now.',
+    'Video support still runs the version that came with the app, and sites refuse it. NDM gets the new one by itself on Wi-Fi, or tap Update now.',
   /** Only HLS or DASH pieces: the browser's Find videos can save the stream. */
-  SITE_STREAM_ONLY: "This site sends the video in small pieces. Open it in Maglev's browser, play it, then tap the video in Find videos.",
-  SITE_PROTECTED: "The site locks this video, so Maglev can't save it.",
+  SITE_STREAM_ONLY: "This site sends the video in small pieces. Open it in NDM's browser, play it, then tap the video in Find videos.",
+  SITE_PROTECTED: "The site locks this video, so NDM can't save it.",
   SITE_UNAVAILABLE: 'It may be private, removed or blocked where you are.',
   SITE_UPCOMING: "Try again once it's out.",
-  STREAM_LIVE: 'Maglev can save it once the stream has ended.',
+  STREAM_LIVE: 'NDM can save it once the stream has ended.',
   PLAYLIST_EMPTY: "It's empty, or every video in it is private or removed.",
   READ_TIMEOUT: "The site didn't answer in time. Try again.",
-  LAN_ADDRESS: "Maglev doesn't read video from addresses on your own network.",
+  LAN_ADDRESS: "NDM doesn't read video from addresses on your own network.",
   SITE_SIGN_IN_REFUSED: "Your account can't watch this video. It may be for members only or private.",
   SITE_BLOCKED_WITH_SIGN_IN: "YouTube blocked this video even with your account. Signing in again won't help. Try again later.",
   SITE_RATE_LIMITED: 'YouTube is limiting your account or connection for up to an hour. Try again later.',
   SIGN_IN_PRIVATE:
-    "Turn off private browsing to use your account. On this phone, turning it off also signs you out of every site in Maglev's browser.",
-  SIGN_IN_BROWSER_UNSUPPORTED: "Maglev's browser can't share its sign-in on this phone.",
+    "Turn off private browsing to use your account. On this phone, turning it off also signs you out of every site in NDM's browser.",
+  SIGN_IN_BROWSER_UNSUPPORTED: "NDM's browser can't share its sign-in on this phone.",
   SIGN_IN_MISSING: 'This site only shows this video to people who are signed in.',
-  SIGN_IN_FILE_UNREADABLE: "Maglev can't open the cookies file you imported any more.",
-  SIGN_IN_UNAVAILABLE: "Maglev couldn't use your account just now. Try again.",
+  SIGN_IN_FILE_UNREADABLE: "NDM can't open the cookies file you imported any more.",
+  SIGN_IN_UNAVAILABLE: "NDM couldn't use your account just now. Try again.",
 };
 
 /** The read failed because video support still runs the copy that came with the app: offer Update now. */

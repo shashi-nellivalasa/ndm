@@ -547,7 +547,7 @@ function extraReasons(
       case 'risky_source': {
         const names = riskySources(r, ctx.providers, ctx.warnUnsafe);
         const list = names && names.length > 0 ? names.join(' and ') : 'some sites';
-        out.push(`Maglev flags ${list} as unsafe, and only ${names && names.length > 1 ? 'those sites list' : `${list} lists`} this one.`);
+        out.push(`NDM flags ${list} as unsafe, and only ${names && names.length > 1 ? 'those sites list' : `${list} lists`} this one.`);
         break;
       }
       case 'size_unknown': out.push('The site gave no size, so the fit and the size check could not run.'); break;
@@ -828,10 +828,10 @@ export function canPropose(
 ): ProposeCheck {
   const level = result?.safety?.level ?? result?.level;
   if (level === 'red' || result?.flags?.includes('unsafe_files')) {
-    return { ok: false, reason: "The file list has a serious warning sign, so Maglev won't add it." };
+    return { ok: false, reason: "The file list has a serious warning sign, so NDM won't add it." };
   }
   if (result?.flags?.includes('too_small_for_claim')) {
-    return { ok: false, reason: "The file is far smaller than the name claims, so Maglev won't add it." };
+    return { ok: false, reason: "The file is far smaller than the name claims, so NDM won't add it." };
   }
   return { ok: true };
 }

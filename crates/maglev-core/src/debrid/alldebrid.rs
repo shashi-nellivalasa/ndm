@@ -20,7 +20,7 @@ use super::{AccountInfo, Plan, Service, ServiceFile};
 pub const BASE_V4: &str = "https://api.alldebrid.com/v4";
 pub const BASE_V41: &str = "https://api.alldebrid.com/v4.1";
 const S: Service = Service::AllDebrid;
-const AGENT: &str = "Maglev";
+const AGENT: &str = "NDM";
 const BOUNDARY: &str = "----MaglevAllDebridBoundary3b8e61d0f7a2";
 
 fn form(pairs: &[(&str, &str)]) -> Body {
@@ -450,7 +450,7 @@ mod tests {
 
     #[test]
     fn requests_use_documented_paths_and_bearer() {
-        assert_eq!(pin_get().url(), "https://api.alldebrid.com/v4.1/pin/get?agent=Maglev");
+        assert_eq!(pin_get().url(), "https://api.alldebrid.com/v4.1/pin/get?agent=NDM");
         let r = upload_magnet("KEY", "magnet:?xt=urn:btih:abc");
         assert_eq!(r.base_url, "https://api.alldebrid.com/v4/magnet/upload");
         assert_eq!(r.bearer.as_deref(), Some("KEY"));

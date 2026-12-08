@@ -9,7 +9,7 @@ export function friendlySavePath(path: string): string {
 
 /** Last non-empty path segment for short prose like "into Maglev" or "goes to Downloads". */
 export function rootFolderLeaf(rootDisplay: string): string {
-  return rootDisplay.split(/[\\/]/).filter(Boolean).pop() || 'Maglev';
+  return rootDisplay.split(/[\\/]/).filter(Boolean).pop() || 'NDM';
 }
 
 /** Finds whether an existing type folder is writable according to the latest StorageStatus probe. */

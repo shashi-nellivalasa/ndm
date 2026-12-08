@@ -666,8 +666,8 @@ mod tests {
     #[test]
     fn stream_errors_carry_the_contract_copy() {
         assert_eq!(StreamError::Protected.code(), ErrorCode::StreamProtected);
-        assert_eq!(StreamError::Live.message(), "This is a live stream. Maglev can only save videos that have an end.");
-        assert_eq!(StreamError::Unsupported.message(), "Maglev can't save this kind of stream yet.");
+        assert_eq!(StreamError::Live.message(), "This is a live stream. NDM can only save videos that have an end.");
+        assert_eq!(StreamError::Unsupported.message(), "NDM can't save this kind of stream yet.");
     }
 
     #[test]

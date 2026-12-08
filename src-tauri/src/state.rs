@@ -220,7 +220,7 @@ impl AppState {
         let http = reqwest::Client::builder()
             .connect_timeout(Duration::from_secs(15))
             .timeout(Duration::from_secs(45))
-            .user_agent("Maglev/1.4 (Desktop; Tauri)")
+            .user_agent("NDM/1.4 (Desktop; Tauri)")
             .build()
             .unwrap_or_else(|_| reqwest::Client::new());
 

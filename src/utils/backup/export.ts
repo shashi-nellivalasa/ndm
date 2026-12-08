@@ -128,5 +128,5 @@ export function serializeBackup(b: Backup): string {
 export function backupFileName(now: number): string {
   const d = new Date(now);
   const p = (n: number) => String(n).padStart(2, '0');
-  return `maglev-${d.getUTCFullYear()}-${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())}${BACKUP_EXTENSION}`;
+  return `ndm-${d.getUTCFullYear()}-${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())}${BACKUP_EXTENSION}`;
 }

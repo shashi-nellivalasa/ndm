@@ -38,7 +38,7 @@ fn url(path: &str) -> String {
 
 /// Start the device sign-in. No key needed. `app` names Maglev on the approval page.
 pub fn device_start() -> RequestSpec {
-    RequestSpec::new(S, "torbox.device_start", Method::Get, url("/user/auth/device/start")).query("app", "Maglev")
+    RequestSpec::new(S, "torbox.device_start", Method::Get, url("/user/auth/device/start")).query("app", "NDM")
 }
 
 /// Ask whether the user approved the code.
@@ -431,7 +431,7 @@ mod tests {
     #[test]
     fn device_start_request_has_no_key() {
         let r = device_start();
-        assert_eq!(r.url(), "https://api.torbox.app/v1/api/user/auth/device/start?app=Maglev");
+        assert_eq!(r.url(), "https://api.torbox.app/v1/api/user/auth/device/start?app=NDM");
         assert!(r.bearer.is_none());
     }
 

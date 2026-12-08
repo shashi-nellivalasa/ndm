@@ -114,12 +114,12 @@ pub fn run() {
             let data_dir = app
                 .path()
                 .app_data_dir()
-                .unwrap_or_else(|_| std::env::temp_dir().join("maglev-data"));
+                .unwrap_or_else(|_| std::env::temp_dir().join("ndm-data"));
             let dl_dir = app
                 .path()
                 .download_dir()
                 .unwrap_or_else(|_| data_dir.join("Downloads"))
-                .join("Maglev");
+                .join("NDM");
 
             let state = Arc::new(AppState::new(data_dir, dl_dir));
             app.manage(state);
@@ -255,5 +255,5 @@ pub fn run() {
             commands::browser::browser_set_prefs,
         ])
         .run(tauri::generate_context!())
-        .expect("error while running Maglev Tauri application");
+        .expect("error while running NDM Tauri application");
 }

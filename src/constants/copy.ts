@@ -48,7 +48,7 @@ export const glossary = {
 export const ACRONYMS = ['VPN', 'URL', 'RSS', 'SD', 'DHT', 'IP', 'ID', 'USB', 'UI', 'OK', 'API', 'VLC', 'HTTP', 'HTTPS', 'UPnP'] as const;
 
 /** Capitalised words that may appear mid-sentence. */
-export const PROPER_WORDS = ['Maglev', "Maglev's", 'Android', 'Transfers', 'Wi-Fi', 'Atom', 'Settings', 'Search', 'Feeds', 'Undo', 'Retry', 'Install', 'Remove'] as const;
+export const PROPER_WORDS = ['NDM', "NDM's", 'Android', 'Transfers', 'Wi-Fi', 'Atom', 'Settings', 'Search', 'Feeds', 'Undo', 'Retry', 'Install', 'Remove'] as const;
 
 const toName = (s: string | number) => String(s);
 
@@ -67,7 +67,7 @@ export const notices = {
     clipboardEmpty: 'Your clipboard is empty.',
     startDownloadFailed: "Couldn't start this download.",
     folderPickerFailed: "Couldn't open the folder picker. Try again.",
-    folderNotDirect: "Maglev can't save straight into that folder. Pick another one.",
+    folderNotDirect: "NDM can't save straight into that folder. Pick another one.",
     storageRefused: 'Storage access was refused. Files are saved in app storage instead.',
     readFileFailed: "Couldn't read that file. Pick another one.",
     removeTorrentFailed: "Couldn't remove this torrent. Try again.",
@@ -100,8 +100,8 @@ export const notices = {
     popup: 'Blocked a pop-up.',
     scheme: 'Blocked a link that opens another app.',
     permission: 'Blocked a request for your camera, mic or location.',
-    drm: "This video is protected. Maglev can't save it.",
-    blob: "This player streams in a way Maglev can't save.",
+    drm: "This video is protected. NDM can't save it.",
+    blob: "This player streams in a way NDM can't save.",
     linkCopied: 'Link copied.',
     linkCopyFailed: "Couldn't copy the link.",
     addedToTransfers: 'Added to Transfers.',
@@ -172,16 +172,16 @@ export const banners = {
     legacyStorageDenied: { title: 'Storage access denied', body: 'Files are saved in app storage instead.' },
   },
   storage: {
-    folderAccessLost: { title: 'Folder access lost', body: 'Maglev can no longer write to your chosen folder.' },
+    folderAccessLost: { title: 'Folder access lost', body: 'NDM can no longer write to your chosen folder.' },
     appStorageFallback: { title: 'Files are saved in app storage', body: "The download folder isn't available right now." },
   },
   browser: {
     installer: { title: 'This is an app installer', body: 'Only download it if you trust the site.' },
-    sslRefused: { title: "Couldn't open this page securely", body: "The site's certificate isn't trusted, so Maglev stopped." },
+    sslRefused: { title: "Couldn't open this page securely", body: "The site's certificate isn't trusted, so NDM stopped." },
     localRefused: { title: 'Blocked a device on your network', body: "Pages can't send you there. Type the address yourself if you trust it." },
     streamProtected: { title: 'This video is protected' },
     streamLive: { title: 'This is a live stream' },
-    streamUnsupported: { title: "Maglev can't save this kind of stream" },
+    streamUnsupported: { title: "NDM can't save this kind of stream" },
     streamFailed: { title: "Couldn't read this stream" },
   },
   addDownload: {
@@ -223,7 +223,7 @@ export const empty = {
   transfers: {
     none: { title: 'Nothing downloading', body: 'Paste a link to a video, file, magnet or torrent, or find something.' },
     /** Under the finder tiles: the Share route, which the screen's buttons don't cover. */
-    shareHint: 'In another app, tap "Share", then Maglev.',
+    shareHint: 'In another app, tap "Share", then NDM.',
     noMatch: { title: 'No matching transfers', body: 'Try a different search.' },
     noneInFilter: (filter: string | number) => ({
       title: `No ${toName(filter).toLowerCase()} transfers`,
@@ -253,7 +253,7 @@ export const empty = {
     noMatchingFiles: { title: 'No files match', body: 'Try a different search or clear the filter.' },
     duplicate: { title: 'Already in Transfers', body: 'This torrent is already added.' },
     timedOut: { title: "Couldn't find torrent info" },
-    timedOutMagnet: 'No peers answered in time. Retry, or add it anyway and Maglev keeps looking.',
+    timedOutMagnet: 'No peers answered in time. Retry, or add it anyway and NDM keeps looking.',
     timedOutFile: 'No peers answered in time.',
     readFailed: { title: "Couldn't read this torrent" },
   },
@@ -279,12 +279,12 @@ export const empty = {
   browser: {
     start: { title: 'Nothing open yet', body: 'Type an address or search for something above.' },
     crashed: { title: 'This page stopped working', body: 'Reload to try it again.' },
-    noFiles: { title: 'No files found yet', body: 'Play a video or open a page with files. Maglev lists what it finds here.' },
+    noFiles: { title: 'No files found yet', body: 'Play a video or open a page with files. NDM lists what it finds here.' },
     noAllowedSites: { title: 'No allowed sites', body: 'Sites where you turn blocking off show up here.' },
     historyEmpty: { title: 'No history yet', body: 'Pages you open in the browser show up here.' },
     historyOff: { title: 'History is off', body: 'Turn it on in the browser settings to keep pages you open.' },
     historyNoResults: { title: 'No matches', body: 'Try another word or part of an address.' },
-    historyFailed: { title: "History isn't available", body: "Maglev couldn't open it. Try again." },
+    historyFailed: { title: "History isn't available", body: "NDM couldn't open it. Try again." },
   },
   engineError: {
     title: "The downloader didn't start",
@@ -327,10 +327,10 @@ export const addTorrentSpaceCopy = {
   biggestFirst: 'Biggest first',
   biggestFirstHint: 'Untick the largest files until the rest fits',
   skipToFit: 'Untick this and it fits',
-  stagingMaglev: 'Maglev storage',
+  stagingMaglev: 'NDM storage',
   stagingTarget: 'Target folder',
   stagingFree: (size: string) => `${size} free`,
-  stagingNote: 'Files wait in Maglev storage before they move, so room there counts twice.',
+  stagingNote: 'Files wait in NDM storage before they move, so room there counts twice.',
   barLabel: (picked: string, room: string, over: boolean) =>
     `${picked} picked. Room for ${room}.${over ? ' Over the room.' : ''}`,
 } as const;
@@ -389,8 +389,8 @@ export const historyCopy = {
     saveSubtitle: 'Keeps the pages you open on this phone.',
     suggest: 'Suggest from history',
     suggestSubtitle: 'Shows matching pages while you type an address.',
-    clearOnClose: 'Clear history when Maglev closes',
-    clearOnCloseSubtitle: 'Clears history when you close Maglev, and again when it next starts.',
+    clearOnClose: 'Clear history when NDM closes',
+    clearOnCloseSubtitle: 'Clears history when you close NDM, and again when it next starts.',
     open: 'History',
     clear: 'Clear history',
   },
@@ -468,7 +468,7 @@ export const browserTabs = {
     allowedSites: 'Sites allowed to open pop-ups',
     remove: 'Remove',
     darkPages: 'Dark pages',
-    darkPagesSubtitle: 'Darken pages that only have a light look, when Maglev is dark.',
+    darkPagesSubtitle: 'Darken pages that only have a light look, when NDM is dark.',
   },
 } as const;
 
@@ -529,12 +529,12 @@ export const streamSheet = {
 export const onboarding = {
   welcome: {
     title: 'Download almost any link',
-    body: 'Share it to Maglev, or paste it here. Torrents work too.',
+    body: 'Share it to NDM, or paste it here. Torrents work too.',
     detail: 'Search many sources at once, find videos in the browser, and follow feeds for new releases.',
   },
   notifications: {
     title: 'Know when it is done',
-    body: 'Maglev tells you when a download finishes, and shows progress while it runs in the background.',
+    body: 'NDM tells you when a download finishes, and shows progress while it runs in the background.',
   },
   folder: {
     title: 'Download folder',
@@ -542,7 +542,7 @@ export const onboarding = {
   },
   background: {
     title: 'Keep running',
-    body: 'Android may stop downloads to save battery. Allow Maglev to keep running?',
+    body: 'Android may stop downloads to save battery. Allow NDM to keep running?',
   },
   mobileData: {
     title: 'Download on mobile data?',
@@ -610,7 +610,7 @@ export const tabsCopy = {
 /** Settings > Appearance > App icon. The hint is linted like a banner body: at most 16 words, ends with a period. */
 export const appIconCopy = {
   label: 'App icon',
-  hint: 'Changes when you leave Maglev. Your home screen may take a moment to update.',
+  hint: 'Changes when you leave NDM. Your home screen may take a moment to update.',
   /** "Teal app icon, selected" */
   a11y: (name: string, selected: boolean) => `${name} app icon${selected ? ', selected' : ''}`,
 } as const;
@@ -618,7 +618,7 @@ export const appIconCopy = {
 /** The screen shown when a screen crashes, and the crash log row in Settings > About. */
 export const errorScreenCopy = {
   title: 'Something went wrong',
-  body: 'Maglev hit a problem on this screen. Reload to try again.',
+  body: 'NDM hit a problem on this screen. Reload to try again.',
   reload: 'Reload',
   copy: 'Copy crash report',
   copied: 'Report copied',
@@ -727,7 +727,7 @@ export const sortByTypeCopy = {
   },
   detailBanner: {
     title: (rootName: string) => `Saved to the ${rootName} folder`,
-    body: (folderName: string) => `Maglev couldn't write to ${folderName}, so it saved here.`,
+    body: (folderName: string) => `NDM couldn't write to ${folderName}, so it saved here.`,
   },
 } as const;
 
@@ -755,7 +755,7 @@ export const backupCopy = {
     torrents: 'Torrents',
     downloads: 'Downloads',
   },
-  torrentsNote: 'Torrents and downloads are added paused. Files are not in the backup, so Maglev checks the saved folder first.',
+  torrentsNote: 'Torrents and downloads are added paused. Files are not in the backup, so NDM checks the saved folder first.',
   settingsConfirm: {
     title: 'Replace your settings?',
     body: 'The settings in this backup replace the ones on this phone. Bookmarks are added to yours.',
@@ -772,7 +772,7 @@ export const backupCopy = {
     defaults.length === 1
       ? `Restored. One folder name wasn't valid, so ${defaults[0]} went back to its default.`
       : `Restored. Some folder names weren't valid, so ${defaults.join(', ')} went back to their defaults.`,
-  restartNote: 'Some changes show after you restart Maglev.',
+  restartNote: 'Some changes show after you restart NDM.',
   startAll: 'Start all',
   started: (n: number) => `Started ${n}`,
   done: 'Done',
@@ -793,7 +793,7 @@ export const quickShareCopy = {
   savesTo: 'Saves to',
   download: 'Download',
   downloadAnyway: 'Download anyway',
-  openInMaglev: 'Open in Maglev',
+  openInMaglev: 'Open in NDM',
   freeUpSpace: 'Free up space',
   findVideos: 'Find videos on this page',
   close: 'Close',
@@ -808,14 +808,14 @@ export const quickShareCopy = {
   noLink: 'No link in what you shared',
   copyDetails: 'Copy details',
   detailsCopied: 'Copied. Paste it into your bug report.',
-  alreadyIn: 'Already in Maglev',
-  added: 'Added to Maglev',
-  addedServiceLater: 'Added to Maglev. It starts when you open the app.',
+  alreadyIn: 'Already in NDM',
+  added: 'Added to NDM',
+  addedServiceLater: 'Added to NDM. It starts when you open the app.',
   couldNotAdd: "Couldn't add that. Try again.",
   /** A magnet sent to the default debrid service without the card. The service gets it a few seconds later, so this
    * says it is on its way, not that it arrived. Mirrored in share/QuickShareText.kt sendingTo. */
   sendingTo: (service: string) => `Sending to ${service}`,
-  engineFailed: "Maglev couldn't start. Open the app and try again.",
+  engineFailed: "NDM couldn't start. Open the app and try again.",
   /** The low-space line. Same wording as freeUpLine in utils/admissionCopy.ts; mirrored in QuickShareText.kt notEnoughSpace. */
   notEnoughSpace: (shortfall: string, othersPending: boolean) =>
     `Not enough space. Free up ${shortfall} to download this.${othersPending ? ' Your other downloads are using the rest.' : ''}`,
@@ -836,25 +836,25 @@ export const quickShareCopy = {
     partOfPlaylist: 'Part of a playlist',
     getPlaylist: 'Get the playlist',
     chooseVideos: 'Choose videos',
-    openInBrowser: "Open in Maglev's browser",
+    openInBrowser: "Open in NDM's browser",
     updateNow: 'Update now',
-    addingToMaglev: 'Adding to Maglev',
+    addingToMaglev: 'Adding to NDM',
     slowTitle: 'This site is taking too long',
-    slowBody: "Maglev keeps trying for a little longer. You can also open it in Maglev's browser.",
+    slowBody: "NDM keeps trying for a little longer. You can also open it in NDM's browser.",
     playlistTitle: 'This link is a playlist',
     playlistBody: 'Choose which videos to download.',
-    tooLongBody: "Try again, or open it in Maglev's browser.",
+    tooLongBody: "Try again, or open it in NDM's browser.",
     noSpaceTitle: 'Not enough space for this video',
     alreadyBody: "It's in Transfers.",
     upTo: (quality: string) => `Up to ${quality === '720p' ? '720p' : '1080p'}`,
-    postVideos: (n: number) => `This post has ${n} videos. Maglev saves the first.`,
+    postVideos: (n: number) => `This post has ${n} videos. NDM saves the first.`,
     tooLong: (host: string) => `${host} took too long to answer`,
     freeUp: (size: string) => `Free up ${size} to download it.`,
     /** Error titles, banner style. The bodies are VIDEO_SITE_MESSAGES' wording. */
     errorTitles: {
-      SITE_NOT_SUPPORTED: 'No video Maglev can read here',
-      SITE_STREAM_ONLY: "Save this one from Maglev's browser",
-      SITE_NO_FORMAT: "Maglev can't save this video",
+      SITE_NOT_SUPPORTED: 'No video NDM can read here',
+      SITE_STREAM_ONLY: "Save this one from NDM's browser",
+      SITE_NO_FORMAT: "NDM can't save this video",
       SITE_PROTECTED: 'This video is locked',
       SITE_UNAVAILABLE: "This video isn't available",
       SITE_NEEDS_LOGIN: 'Needs your account',
@@ -862,7 +862,7 @@ export const quickShareCopy = {
       SITE_BLOCKED_WITH_SIGN_IN: 'YouTube blocked it',
       SITE_RATE_LIMITED: 'Too many videos for now',
       SIGN_IN_PRIVATE: 'Private browsing is on',
-      SIGN_IN_BROWSER_UNSUPPORTED: "Can't use Maglev's browser",
+      SIGN_IN_BROWSER_UNSUPPORTED: "Can't use NDM's browser",
       SIGN_IN_MISSING: 'Needs your account',
       /** `SIGN_IN_MISSING` from your cookies file. */
       SIGN_IN_MISSING_FILE: 'Not in your cookies file',
@@ -887,7 +887,7 @@ export const watchCopy = {
   title: 'Watches',
   rowTitle: 'Watches',
   rowValue: (n: number) => (n === 0 ? 'None' : n === 1 ? '1 title' : `${n} titles`),
-  intro: 'Maglev checks for new copies of a title in the background and tells you when one shows up.',
+  intro: 'NDM checks for new copies of a title in the background and tells you when one shows up.',
   empty: 'You are not watching anything yet. Search for a title and tap Watch.',
   watchButton: 'Watch',
   watchHint: 'Watch this search',
@@ -906,7 +906,7 @@ export const watchCopy = {
   lastNew: (name: string) => `Last new: ${name}`,
   noneNew: 'Nothing new yet',
   every: 'Check every',
-  backgroundNote: 'Android decides the exact time, so a check can come later than you chose. It does not run after you force-stop Maglev, until you open it again.',
+  backgroundNote: 'Android decides the exact time, so a check can come later than you chose. It does not run after you force-stop NDM, until you open it again.',
   riskyRow: 'Download from risky sources',
   riskyHint: 'Off: a new copy only on a source known for fakes or malware opens Search, where you see the warning.',
   riskyHintNoWarnings: 'Turn on "Warn about risky sources" in Settings, Search sources first.',
@@ -931,37 +931,37 @@ export const updateCopy = {
   },
   /** The newest release needs a newer Android than this phone has. */
   newerAndroid: (version: string, needs: string, stays: string, here: string) =>
-    `Maglev ${version} needs Android ${needs}. This phone stays on ${stays}, the last version for Android ${here}.`,
+    `NDM ${version} needs Android ${needs}. This phone stays on ${stays}, the last version for Android ${here}.`,
   /** Settings > Updates: the manual check that reads GitHub's tags and digests, not the signed update information. */
   unsigned: {
     title: 'Check for updates another way',
-    subtitle: 'Use this only if the usual check fails. Maglev will ask first.',
+    subtitle: 'Use this only if the usual check fails. NDM will ask first.',
     dialogTitle: 'Check without the signature?',
     dialogBody:
-      "Maglev normally offers only releases whose update information is signed. This check reads GitHub's release list instead. Maglev and Android still check that the file is ours and newer before it installs. It won't install on its own, and nothing it finds is remembered.",
+      "NDM normally offers only releases whose update information is signed. This check reads GitHub's release list instead. NDM and Android still check that the file is ours and newer before it installs. It won't install on its own, and nothing it finds is remembered.",
     confirm: 'Check GitHub',
     cancel: 'Cancel',
   },
-  available: (version: string) => `Maglev ${version} is available`,
+  available: (version: string) => `NDM ${version} is available`,
   managedBy: (by: 'fdroid' | 'obtainium' | 'play' | 'accrescent' | 'store') =>
     by === 'accrescent'
       ? 'Updates come from Accrescent.'
       : by === 'store'
-        ? 'Updates come from the app store you installed Maglev from.'
+        ? 'Updates come from the app store you installed NDM from.'
         : `Updates come from ${by === 'fdroid' ? 'F-Droid' : by === 'obtainium' ? 'Obtainium' : 'Google Play'}.`,
-  updatesRow: { title: 'Updates', autoCheck: 'Check automatically', autoCheckHint: 'Once a day, Maglev asks GitHub for the latest version.' },
+  updatesRow: { title: 'Updates', autoCheck: 'Check automatically', autoCheckHint: 'Once a day, NDM asks GitHub for the latest version.' },
   modes: [
     { value: 'ask', title: 'Tell me', description: 'Get a notification when a new version is out.' },
     { value: 'download', title: 'Download on Wi-Fi, then ask', description: 'The file downloads on Wi-Fi. You choose when to install.' },
     { value: 'auto', title: 'Install automatically', description: 'Downloads on Wi-Fi, then installs when nothing is transferring.' },
   ],
   card: {
-    title: (version: string) => `Maglev ${version}`,
+    title: (version: string) => `NDM ${version}`,
     whatsNew: "What's new",
     noNotes: 'No release notes.',
     download: 'Download',
     downloadSize: (size: string) => `Download · ${size}`,
-    unsigned: "Found without the update signature. Maglev still checks the file before it installs, and you'll confirm the install.",
+    unsigned: "Found without the update signature. NDM still checks the file before it installs, and you'll confirm the install.",
     later: 'Later',
     openNetwork: 'Open network settings',
     skip: 'Skip this version',
@@ -977,7 +977,7 @@ export const updateCopy = {
     waitingForWifiRule: 'Waiting for Wi-Fi. Wi-Fi only is on in Settings → Network.',
     installing: 'Installing',
     confirm: 'Confirm on the screen Android shows.',
-    ready: (version: string) => `Maglev ${version} is ready`,
+    ready: (version: string) => `NDM ${version} is ready`,
   },
   /** Two-sentence status lines on the card; they name the setting and the way out, so they run past the notice length. */
   blockedBy: {
@@ -990,12 +990,12 @@ export const updateCopy = {
     'size mismatch': 'The download was damaged.',
     'sha256 mismatch': 'The download was damaged.',
     'unreadable package': 'The download was damaged.',
-    'installed app unreadable': "Maglev couldn't read the installed app.",
-    'installed signer unreadable': "Maglev couldn't read the installed app.",
-    'not a release copy': "This copy of Maglev can't update itself. Install the release from GitHub.",
-    'wrong package': "It isn't a Maglev update.",
-    'different signer': "It wasn't signed by Maglev.",
-    'signer unreadable': "It wasn't signed by Maglev.",
+    'installed app unreadable': "NDM couldn't read the installed app.",
+    'installed signer unreadable': "NDM couldn't read the installed app.",
+    'not a release copy': "This copy of NDM can't update itself. Install the release from GitHub.",
+    'wrong package': "It isn't an NDM update.",
+    'different signer': "It wasn't signed by NDM.",
+    'signer unreadable': "It wasn't signed by NDM.",
     "versionCode not the manifest's": "It doesn't match the release that was announced.",
     "versionCode not the tag's": "It doesn't match the release that was announced.",
     pulled: 'This release was withdrawn.',
@@ -1006,9 +1006,9 @@ export const updateCopy = {
     'unexpected address': 'It came from an unexpected address.',
   } as Record<string, string>,
   notices: {
-    invalid: "This update didn't pass Maglev's checks, so it wasn't installed.",
-    needsPermission: 'To install updates, allow Maglev to install apps.',
-    restartWarning: 'Maglev restarts to finish. Downloads pick up where they left off.',
+    invalid: "This update didn't pass NDM's checks, so it wasn't installed.",
+    needsPermission: 'To install updates, allow NDM to install apps.',
+    restartWarning: 'NDM restarts to finish. Downloads pick up where they left off.',
     downloadFailed: "Couldn't download the update. Try again.",
     blocked: "Can't download right now. Check your connection, then try again.",
     storageFull: "There isn't enough space for the update.",
@@ -1026,7 +1026,7 @@ export const updateCopy = {
   },
   /** A copy signed with another key than the releases: Android refuses every update over it. */
   foreign: {
-    body: "This copy of Maglev was built by someone else, so it can't update itself. Install the version from GitHub once, and updates work from then on.",
+    body: "This copy of NDM was built by someone else, so it can't update itself. Install the version from GitHub once, and updates work from then on.",
     button: 'Open GitHub',
     devBuild: "This is a debug build, so it doesn't update itself.",
   },
@@ -1061,12 +1061,12 @@ export const listsCopy = {
   /** Sentences shown under a row. */
   hints: {
     autoUpdateSubtitle: 'Filter lists, search sources and trackers, once a day.',
-    rejected: "The list didn't pass Maglev's checks, so it wasn't used.",
+    rejected: "The list didn't pass NDM's checks, so it wasn't used.",
     blocked: 'Your network settings block this download right now.',
   },
   providers: {
-    turnedOff: 'Turned off by Maglev',
-    turnedOffWithNote: (note: string) => `Turned off by Maglev. ${note}`,
+    turnedOff: 'Turned off by NDM',
+    turnedOffWithNote: (note: string) => `Turned off by NDM. ${note}`,
   },
   browser: {
     upToDate: 'The block list is already up to date.',
@@ -1106,7 +1106,7 @@ export const longNameCopy = {
 
 // region star prompt
 export const starCopy = {
-  title: 'Enjoying Maglev?',
+  title: 'Enjoying NDM?',
   body: 'A star on GitHub helps other people find it.',
   star: 'Star on GitHub',
   notNow: 'Not now',
@@ -1118,7 +1118,7 @@ export const starCopy = {
 export const subtitleSettingsCopy = {
   languages: {
     title: 'Languages',
-    caption: 'Maglev looks for the first language on the list, then the next. Leave it empty to follow your phone.',
+    caption: 'NDM looks for the first language on the list, then the next. Leave it empty to follow your phone.',
     yours: 'Your languages',
     all: 'All languages',
     search: 'Search languages',
@@ -1135,13 +1135,13 @@ export const subtitleSettingsCopy = {
   sources: {
     title: 'Subtitle sources',
     pageTitle: 'Subtitle sources',
-    caption: 'Maglev asks the sources you turn on when you tap Find subtitles.',
+    caption: 'NDM asks the sources you turn on when you tap Find subtitles.',
     empty: 'No sources yet',
     emptyBody: 'Sources arrive with app and list updates.',
     on: (n: number) => `On · ${n}`,
     off: 'Off',
     nothingOn: 'Nothing is on. Turn on a source below.',
-    footer: "Maglev doesn't host any subtitles. Sources are third-party websites.",
+    footer: "NDM doesn't host any subtitles. Sources are third-party websites.",
     listLine: (when: string) => `Source list: ${when}`,
     toggle: (name: string) => `Use ${name} for subtitles`,
     matchesBy: 'Finds subtitles',
@@ -1281,8 +1281,8 @@ export const siteSheetCopy = {
  * filter engine never came. What was stopped, why in one plain sentence, and two ways out.
  */
 export const blockedPageCopy = {
-  siteTitle: 'Maglev stopped this site',
-  linkTitle: 'Maglev stopped this link',
+  siteTitle: 'NDM stopped this site',
+  linkTitle: 'NDM stopped this link',
   /** Lists of trackers: the page is a tracking link on the way somewhere else. */
   trackerBody: (host: string, list: string) => `This link goes through ${host}, which is on ${list}, a list of sites that track you.`,
   scamBody: (host: string, list: string) => `${host} is on ${list}, a list of sites known for scams and malware.`,
@@ -1292,7 +1292,7 @@ export const blockedPageCopy = {
   goBack: 'Go back',
   openAnyway: 'Open anyway',
   couldntStartTitle: "Blocking couldn't start",
-  couldntStartBody: "Maglev couldn't get ad blocking ready, so it didn't open this page without it.",
+  couldntStartBody: "NDM couldn't get ad blocking ready, so it didn't open this page without it.",
   tryAgain: 'Try again',
 } as const;
 
@@ -1367,7 +1367,7 @@ export const PLAYLIST_COPY = {
   gone: "This list isn't here any more.",
   results: {
     added: 'Added',
-    duplicate: 'Already in Maglev',
+    duplicate: 'Already in NDM',
     timeout: 'Took too long',
     no_space: 'Not added: storage full',
     stopped: 'Not added: you stopped',
@@ -1391,7 +1391,7 @@ export const PLAYLIST_COPY = {
   openJob: 'Open',
   jobWaiting: 'Waiting to start…',
   jobReading: 'Reading the video…',
-  jobAdding: 'Adding to Maglev',
+  jobAdding: 'Adding to NDM',
   jobFailedTitle: "Couldn't add the video",
 } as const;
 
@@ -1406,7 +1406,7 @@ export const signInCopy = {
   needsTitleShort: 'Needs your account',
   needsBody: (site: string) => `${site} only shows this video to people who are signed in.`,
   signInTo: (site: string) => `Sign in to ${site}`,
-  signInToCaption: "Opens Maglev's browser. Come back here when you're done.",
+  signInToCaption: "Opens NDM's browser. Come back here when you're done.",
   tryWithAccount: 'Try again with my account',
   signedInTo: (site: string) => `Signed in to ${site}`,
   anotherAccount: 'Sign in with another account',
@@ -1441,14 +1441,14 @@ export const signInCopy = {
     SITE_RATE_LIMITED: 'YouTube is limiting your account for up to an hour.',
     SIGN_IN_PRIVATE: 'Private browsing is on.',
     SIGN_IN_FILE_UNREADABLE: 'Import your cookies file again.',
-    SIGN_IN_BROWSER_UNSUPPORTED: "Maglev's browser can't share its sign-in on this phone.",
+    SIGN_IN_BROWSER_UNSUPPORTED: "NDM's browser can't share its sign-in on this phone.",
   },
-  listStoppedNotSignedIn: (site: string) => `Maglev isn't signed in to ${site}.`,
+  listStoppedNotSignedIn: (site: string) => `NDM isn't signed in to ${site}.`,
   settingsRow: 'Sites that use your account',
   settingsRowNone: 'None yet',
   settingsRowMore: (site: string, n: number) => `${site} and ${n} more`,
   pageIntro:
-    "When a video needs it, Maglev uses your account for that site only. It gives the downloader a copy of that site's sign-in for one download, then deletes the copy.",
+    "When a video needs it, NDM uses your account for that site only. It gives the downloader a copy of that site's sign-in for one download, then deletes the copy.",
   /** The status word of a site's row (`SignInStatusWord`). */
   status: {
     signedIn: 'Signed in',
@@ -1461,21 +1461,21 @@ export const signInCopy = {
   addSite: 'Add a site',
   siteField: 'Site',
   add: 'Add',
-  siteBad: "That isn't a site Maglev can use your account on. Try something like youtube.com.",
+  siteBad: "That isn't a site NDM can use your account on. Try something like youtube.com.",
   stopUsing: 'Stop using my account',
   removeTitle: (site: string) => `Stop using your account on ${site}?`,
   removeKeep: 'Stop, stay signed in',
   removeSignOut: 'Stop and sign out',
   cancel: 'Cancel',
-  removeSignOutCaption: (site: string) => `Also signs you out of ${site} in Maglev's browser.`,
-  removeSignOutCaptionGoogle: "Also signs you out of YouTube and Google (Gmail too) in Maglev's browser.",
+  removeSignOutCaption: (site: string) => `Also signs you out of ${site} in NDM's browser.`,
+  removeSignOutCaptionGoogle: "Also signs you out of YouTube and Google (Gmail too) in NDM's browser.",
   otherIntro:
-    "If a site won't let you sign in in Maglev's browser, you can bring your sign-in from a computer as a cookies file.",
+    "If a site won't let you sign in in NDM's browser, you can bring your sign-in from a computer as a cookies file.",
   otherStep1: 'On a computer, sign in to the site in Chrome or Firefox.',
   otherStep2: 'Use a browser add-on that saves a "cookies.txt" file.',
   otherStep3: 'Send the file to your phone and tap Import here.',
   importRow: 'Import a cookies file',
-  importCaption: 'Maglev keeps it encrypted on this phone and never backs it up.',
+  importCaption: 'NDM keeps it encrypted on this phone and never backs it up.',
   fileRow: 'Cookies file',
   /** `list` is up to three sites joined with commas and "and", then "and {n} more"; `date` is the short date (2 Dec). */
   fileCovers: (list: string, date: string) => `Covers ${list}. Imported ${date}.`,
@@ -1483,13 +1483,13 @@ export const signInCopy = {
   imported: (n: number) => `Imported cookies for ${n} ${n === 1 ? 'site' : 'sites'}.`,
   /** The inline line under Import, by the code Kotlin answered. */
   importErrors: {
-    COOKIES_FILE_UNREADABLE: "Maglev couldn't open that file.",
+    COOKIES_FILE_UNREADABLE: "NDM couldn't open that file.",
     COOKIES_FILE_TOO_BIG: 'That file is too big for a cookies file.',
     COOKIES_FILE_JSON: 'This is a JSON cookies file. Export it as cookies.txt (Netscape format) instead.',
     COOKIES_FILE_NOT_NETSCAPE: "This isn't a cookies.txt file. Export it in Netscape format.",
-    COOKIES_FILE_EMPTY: 'That file has no cookies Maglev can use. They may have run out.',
+    COOKIES_FILE_EMPTY: 'That file has no cookies NDM can use. They may have run out.',
     /** The engine could not save a good file just now, or answered a code this screen doesn't know. */
-    SAVE_FAILED: "Maglev couldn't save it just now. Try again.",
+    SAVE_FAILED: "NDM couldn't save it just now. Try again.",
   },
   replace: 'Replace',
   removeFile: 'Remove',
@@ -1497,7 +1497,7 @@ export const signInCopy = {
     'For YouTube, export from a private window: sign in, go to youtube.com/robots.txt in the same tab, export, then close the window. Otherwise YouTube signs the copy out.',
   privateOffTitle: 'Turn off private browsing?',
   privateOffBody:
-    "On this phone, turning it off signs you out of every site in Maglev's browser. You'll need to sign in again to use your account.",
+    "On this phone, turning it off signs you out of every site in NDM's browser. You'll need to sign in again to use your account.",
   privateOffYes: 'Turn off and sign out',
   privateOffNo: 'Keep it on',
   /** A title by code, for the screens (the card's shorter ones are `quickShareCopy.video.errorTitles`). */
@@ -1507,7 +1507,7 @@ export const signInCopy = {
     SITE_BLOCKED_WITH_SIGN_IN: 'YouTube blocked it',
     SITE_RATE_LIMITED: 'Too many videos for now',
     SIGN_IN_PRIVATE: 'Private browsing is on',
-    SIGN_IN_BROWSER_UNSUPPORTED: "Can't use Maglev's browser",
+    SIGN_IN_BROWSER_UNSUPPORTED: "Can't use NDM's browser",
     SIGN_IN_MISSING: 'This video needs your account',
     SIGN_IN_FILE_UNREADABLE: 'Import your cookies file again',
     SIGN_IN_UNAVAILABLE: "Couldn't use your account",
@@ -1539,7 +1539,7 @@ export function videoReadErrorTitle(code: string | null | undefined): string {
     case 'SIGN_IN_MISSING':
       return signInCopy.needsTitle;
     case 'SITE_PROTECTED':
-      return "Maglev can't save this video";
+      return "NDM can't save this video";
     case 'SITE_UPCOMING':
     case 'STREAM_LIVE':
       return "This video isn't ready yet";
@@ -1548,7 +1548,7 @@ export function videoReadErrorTitle(code: string | null | undefined): string {
     case 'SITE_NO_FORMAT':
     case 'SITE_STREAM_ONLY':
     case 'SITE_NOT_SUPPORTED':
-      return "Maglev can't save this one yet";
+      return "NDM can't save this one yet";
     case 'VIDEO_SITES_OUTDATED':
     case 'OUTDATED':
       return 'Video support needs an update';
@@ -1580,7 +1580,7 @@ export const RELINK = {
   pasteLabel: 'Paste',
   notALink: "That isn't a link.",
   clipboardEmpty: 'Your clipboard is empty.',
-  waitingBanner: (name: string) => `Tap the file you want. Maglev will use its link for ${name}.`,
+  waitingBanner: (name: string) => `Tap the file you want. NDM will use its link for ${name}.`,
   useForThis: 'Use this link for this download',
   heldWifi: 'Waits until Wi-Fi only allows downloads.',
   heldVpn: 'Waits until VPN only allows downloads.',
@@ -1590,13 +1590,13 @@ export const RELINK = {
   choiceBody: 'Keep the old link, or start over from 0 with this one. Starting over deletes what this download has so far.',
   differentFile: 'That link is a different file.',
   failed: "Couldn't use that link.",
-  blocked: "Maglev can't check a link while your Wi-Fi-only or VPN setting blocks downloads. Try again on Wi-Fi, or change it in Settings.",
+  blocked: "NDM can't check a link while your Wi-Fi-only or VPN setting blocks downloads. Try again on Wi-Fi, or change it in Settings.",
 } as const;
 
 /** Audio defaults (Settings › Video sites) and the Audio section of Download options. Codec names stay; nothing else is jargon. */
 export const audioCopy = {
   qualityLabel: 'Audio quality',
-  qualityCaption: 'Maglev takes this bitrate, or the closest one below it.',
+  qualityCaption: 'NDM takes this bitrate, or the closest one below it.',
   qualities: {
     best: 'Best',
     '160': 'Up to 160 kbps',

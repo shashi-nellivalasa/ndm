@@ -191,7 +191,7 @@ export function SettingsScreen({ onAssistantToggle }: { onAssistantToggle: () =>
     a.download = backupFileName(Date.now());
     a.click();
     URL.revokeObjectURL(url);
-    showNotice('Exported Maglev backup (API keys excluded).', { tone: 'success' });
+    showNotice('Exported NDM backup (API keys excluded).', { tone: 'success' });
   }
 
   async function importBackupFile(file: File) {
@@ -909,7 +909,7 @@ export function SettingsScreen({ onAssistantToggle }: { onAssistantToggle: () =>
                 Import backup
                 <input
                   type="file"
-                  accept=".json,.maglev"
+                  accept=".json,.ndm,.maglev"
                   style={{ display: 'none' }}
                   onChange={(e) => {
                     const f = (e.target as HTMLInputElement).files?.[0];
@@ -923,7 +923,7 @@ export function SettingsScreen({ onAssistantToggle }: { onAssistantToggle: () =>
 
         {section === 'about' && (
           <div class="card" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-            <h3 class="heading" style={{ fontSize: 16 }}>Maglev (Tauri + Rust + Preact)</h3>
+            <h3 class="heading" style={{ fontSize: 16 }}>NDM — Nexus Download Manager (Tauri + Rust + Preact)</h3>
             <div class="mono" style={{ fontSize: 12, color: colors.textMuted }}>Version 1.4.0 · License: GPL-3.0-only</div>
             <div style={{ fontSize: 13, color: colors.textMuted, lineHeight: 1.6 }}>
               Built on Kaos599/Maglev: Rust <code>maglev-core</code> + <code>librqbit</code> BitTorrent engine,{' '}

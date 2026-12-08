@@ -338,7 +338,7 @@ export function limitedFeed(base: FeedFetch, timeoutMs: number = FEED_TIMEOUT_MS
     const ctl = new AbortController();
     const timer = setTimeout(() => ctl.abort(), timeoutMs);
     try {
-      const res = await base(url, { ...init, headers: { 'User-Agent': 'Maglev', ...init?.headers }, signal: ctl.signal });
+      const res = await base(url, { ...init, headers: { 'User-Agent': 'NDM', ...init?.headers }, signal: ctl.signal });
       const stated = Number(res.headers?.get('content-length'));
       if (Number.isFinite(stated) && stated > maxBytes) throw new Error('feed too large');
       const text = await res.text();

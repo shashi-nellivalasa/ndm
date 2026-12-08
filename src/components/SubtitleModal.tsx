@@ -137,7 +137,7 @@ export function SubtitleModal({
         {needsPrivacy ? (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             <div class="card" style={{ fontSize: 13, color: colors.textMuted }}>
-              Maglev searches up to 21 public subtitle sources using the video file name and an anonymous OpenSubtitles hash. No personal data is sent.
+              NDM searches up to 21 public subtitle sources using the video file name and an anonymous OpenSubtitles hash. No personal data is sent.
             </div>
             <button
               class="btn btn-primary"

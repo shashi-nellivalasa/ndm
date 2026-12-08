@@ -1,8 +1,8 @@
 [package]
 name = "maglev-tauri"
 version = "1.4.0"
-description = "Maglev lightweight desktop and mobile downloader (Rust + Tauri + TypeScript)"
-authors = ["Maglev Contributors"]
+description = "NDM (Nexus Download Manager) lightweight desktop and mobile downloader (Rust + Tauri + TypeScript)"
+authors = ["NDM Contributors"]
 license = "GPL-3.0-only"
 edition = "2021"
 

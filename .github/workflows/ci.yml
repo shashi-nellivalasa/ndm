@@ -155,7 +155,7 @@ jobs:
           if [ -n "$KEYSTORE_B64" ]; then
             printf '%s' "$KEYSTORE_B64" | base64 -d > "${RUNNER_TEMP}/release.keystore"
             KS="${RUNNER_TEMP}/release.keystore"
-            OUT_NAME="out/maglev-android-release-signed.apk"
+            OUT_NAME="out/ndm-android-release-signed.apk"
           else
             keytool -genkeypair -v \
               -keystore "${RUNNER_TEMP}/debug.keystore" \
@@ -165,12 +165,12 @@ jobs:
               -keyalg RSA \
               -keysize 2048 \
               -validity 10000 \
-              -dname "CN=Maglev Test,O=Maglev,C=US"
+              -dname "CN=NDM Test,O=Nexus Download Manager,C=US"
             KS="${RUNNER_TEMP}/debug.keystore"
             KEYSTORE_PASS="android"
             KEY_ALIAS="androiddebugkey"
             KEY_PASS="android"
-            OUT_NAME="out/maglev-android-test-signed.apk"
+            OUT_NAME="out/ndm-android-test-signed.apk"
           fi
 
           if zipalign -c -p 4 "$APK_IN" >/dev/null 2>&1; then
@@ -193,7 +193,7 @@ jobs:
       - name: Upload Android APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: maglev-android-apk
+          name: ndm-android-apk
           path: out/*.apk
           if-no-files-found: error
           retention-days: 30

@@ -740,7 +740,7 @@ pub fn set_download_folder(state: State<'_, Arc<AppState>>, path: String) -> Val
     if let Err(e) = std::fs::create_dir_all(&pb) {
         return err_val(&EngineError::new(
             ErrorCode::Permission,
-            format!("Maglev can't write to that folder: {e}"),
+            format!("NDM can't write to that folder: {e}"),
         ));
     }
     *state.default_download_dir.lock() = pb;

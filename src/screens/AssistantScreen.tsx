@@ -170,7 +170,7 @@ export function AssistantScreen() {
             {
               role: 'system',
               content:
-                'You are Maglev Assistant. Keep replies concise and helpful. Always propose transfer changes via tool calls instead of guessing.',
+                'You are NDM Assistant. Keep replies concise and helpful. Always propose transfer changes via tool calls instead of guessing.',
             },
             ...nextHistory
               .filter((m) => m.role === 'user' || m.role === 'assistant')

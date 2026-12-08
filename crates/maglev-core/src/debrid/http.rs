@@ -204,7 +204,7 @@ pub fn build_client() -> Result<reqwest::Client, String> {
     reqwest::Client::builder()
         .redirect(reqwest::redirect::Policy::none())
         .connect_timeout(CONNECT_TIMEOUT)
-        .user_agent("Maglev")
+        .user_agent("NDM")
         .build()
         .map_err(|e| e.to_string())
 }

@@ -203,7 +203,7 @@ export function noticeAllowed(lastAt: number, now: number, gapMs = 5000): boolea
  * Other strings (magnet:, https:, file:, content:, plain paths) are returned unchanged.
  */
 export function appPath(path: string): string {
-  const m = /^maglev:(?:\/\/\/?)?(.*)$/is.exec(path);
+  const m = /^(?:ndm|maglev):(?:\/\/\/?)?(.*)$/is.exec(path);
   if (!m) return path;
   return m[1].startsWith('/') ? m[1] : `/${m[1]}`;
 }

@@ -57,7 +57,7 @@ const STALL_TICK: Duration = Duration::from_secs(5);
 const STORE_FILE: &str = "maglev-downloads.json";
 const SIDECAR_FLUSH: Duration = Duration::from_secs(2);
 const REPORT_EVERY: Duration = Duration::from_millis(250);
-const USER_AGENT_DEFAULT: &str = "Maglev";
+const USER_AGENT_DEFAULT: &str = "NDM";
 const WHOLE_FILE_NOTICE: &str = "Server sent the whole file again; starting over.";
 const NO_RESUME_NOTICE: &str = "This server can't resume. Starting over.";
 /// Governance tag Kotlin sends while the phone has no validated network. It pauses URL downloads only.
@@ -68,10 +68,10 @@ const BLOCKED_MSG: &str = "Blocked by your Wi-Fi-only or VPN setting.";
 const AUTH_AGAIN_COPY: &str = "Sign in again: paste the link again.";
 const REFUSED_COPY: &str = "The site refused this link. Open its page again, then retry.";
 const REFUSED_PROBE_COPY: &str =
-    "The site refused this link. Open the page in Maglev's browser and start the download from there, or paste a fresh link.";
+    "The site refused this link. Open the page in NDM's browser and start the download from there, or paste a fresh link.";
 const EXPIRED_COPY: &str = "This link has expired. Paste a new one.";
 const STALLED_COPY: &str = "The server stopped sending data. Try again later.";
-const LOCAL_REDIRECT_COPY: &str = "A redirect tried to send Maglev to a device on your network, so it stopped.";
+const LOCAL_REDIRECT_COPY: &str = "A redirect tried to send NDM to a device on your network, so it stopped.";
 const LAN_ADDRESS_COPY: &str = "This address points to a device on your network.";
 
 /// HLS and DASH downloads: probe, transfer, join and refresh live in this child module.
@@ -714,7 +714,7 @@ fn error_message(e: DlError, status: Option<u16>) -> String {
         DlError::ChangedWhileDownloading => "The file changed on the server while downloading.".to_string(),
         DlError::NotAFile => "This link opens a web page, not a file.".to_string(),
         DlError::ChecksumMismatch => "File doesn't match the checksum.".to_string(),
-        DlError::Permission => "Maglev can't write to that folder.".to_string(),
+        DlError::Permission => "NDM can't write to that folder.".to_string(),
         DlError::LocalRedirect => LOCAL_REDIRECT_COPY.to_string(),
         DlError::LanAddress => LAN_ADDRESS_COPY.to_string(),
         DlError::StorageUnavailable => "The folder isn't available. Is the SD card in?".to_string(),
@@ -4326,7 +4326,7 @@ mod tests {
         );
         assert_eq!(
             error_message(DlError::LocalRedirect, None),
-            "A redirect tried to send Maglev to a device on your network, so it stopped."
+            "A redirect tried to send NDM to a device on your network, so it stopped."
         );
         assert_eq!(error_message(DlError::LanAddress, None), "This address points to a device on your network.");
     }
@@ -5429,7 +5429,7 @@ mod link_refused_tests {
         assert_eq!(e.http_status, Some(403));
         assert_eq!(
             e.message,
-            "The site refused this link. Open the page in Maglev's browser and start the download from there, or paste a fresh link."
+            "The site refused this link. Open the page in NDM's browser and start the download from there, or paste a fresh link."
         );
         let with_login = with_link_login(ProbeFail::Refused(403), true);
         assert!(matches!(with_login, ProbeFail::Auth(403)));

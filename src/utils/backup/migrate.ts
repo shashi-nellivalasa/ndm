@@ -20,8 +20,8 @@ import {
 } from './format.ts';
 
 const MESSAGES = {
-  notBackup: "That isn't a Maglev backup.",
-  tooNew: 'This backup is from a newer Maglev. Update the app and try again.',
+  notBackup: "That isn't an NDM backup.",
+  tooNew: 'This backup is from a newer NDM. Update the app and try again.',
 } as const;
 
 export type ParseResult = { ok: true; backup: Backup } | { ok: false; reason: 'not_backup' | 'too_new'; message: string };
@@ -103,7 +103,7 @@ export function parseBackup(text: string): ParseResult {
 
 /** Upgrades a parsed backup of any supported version to the current shape. */
 function migrateBackup(raw: unknown): ParseResult {
-  if (!isPlainObject(raw) || raw.format !== BACKUP_FORMAT) return fail('not_backup');
+  if (!isPlainObject(raw) || (raw.format !== BACKUP_FORMAT && raw.format !== 'maglev-backup')) return fail('not_backup');
   const v = raw.v;
   if (typeof v !== 'number' || !Number.isInteger(v) || v < 1) return fail('not_backup');
   if (v > BACKUP_VERSION) return fail('too_new');

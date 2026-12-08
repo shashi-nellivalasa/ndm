@@ -562,7 +562,7 @@ fn free_port_config(cfg: &NativeConfig) -> NativeConfig {
 /// Shown when the saved port is busy and the engine picked a free one (issue #76).
 fn busy_port_warning(port: u16) -> String {
     format!(
-        "Port {port} is used by another app, so Maglev picked a free port for now. Change it in Settings > Network > Incoming port if you need a fixed one."
+        "Port {port} is used by another app, so NDM picked a free port for now. Change it in Settings > Network > Incoming port if you need a fixed one."
     )
 }
 
@@ -800,7 +800,7 @@ fn picked_dir(dir: &str) -> Result<PathBuf, EngineError> {
 fn foreign_folder_error() -> EngineError {
     EngineError::new(
         ErrorCode::Permission,
-        "Files from an earlier install are in that folder. Maglev can't write to them.",
+        "Files from an earlier install are in that folder. NDM can't write to them.",
     )
 }
 
@@ -849,7 +849,7 @@ impl MaglevEngine {
         std::fs::create_dir_all(&session_dir).map_err(|_| {
             EngineError::new(
                 ErrorCode::EngineUnavailable,
-                "Maglev can't use its data folder",
+                "NDM can't use its data folder",
             )
         })?;
         // The default folder may be unavailable (permission not granted yet); torrents carry their own folder.
@@ -1621,7 +1621,7 @@ impl MaglevEngine {
                 let bytes = std::fs::read(path).map_err(|e| match e.kind() {
                     std::io::ErrorKind::PermissionDenied => EngineError::new(
                         ErrorCode::Permission,
-                        "Maglev can't open that file. Check the file permission.",
+                        "NDM can't open that file. Check the file permission.",
                     ),
                     _ => EngineError::new(
                         ErrorCode::InvalidSource,
@@ -1897,7 +1897,7 @@ impl MaglevEngine {
         let id = r.info_hash.to_ascii_lowercase();
         let path = held_torrent_path(&self.session_dir, &id);
         write_atomic(&path, &r.torrent_bytes)
-            .map_err(|_| EngineError::internal("Maglev couldn't save this torrent. Try again."))?;
+            .map_err(|_| EngineError::internal("NDM couldn't save this torrent. Try again."))?;
         let pending = PendingAdd {
             source: path.to_string_lossy().into_owned(),
             name: Some(r.name.clone()),
@@ -2985,7 +2985,7 @@ impl MaglevEngine {
                 if pending {
                     Err(EngineError::new(
                         ErrorCode::NotReady,
-                        "Maglev is still getting this torrent's details. Try again in a moment.",
+                        "NDM is still getting this torrent's details. Try again in a moment.",
                     ))
                 } else {
                     Err(EngineError::not_found())
@@ -3099,7 +3099,7 @@ impl MaglevEngine {
         let info_bytes = h.with_metadata(|m| m.info_bytes.clone()).map_err(|_| {
             EngineError::new(
                 ErrorCode::NotReady,
-                "Maglev is still getting this torrent's details. Try again in a moment.",
+                "NDM is still getting this torrent's details. Try again in a moment.",
             )
         })?;
         let trackers = h.trackers();
@@ -4673,7 +4673,7 @@ impl MaglevEngine {
                         return Err(foreign_folder_error());
                     }
                     probe_writable(&target).map_err(|_| {
-                        EngineError::new(ErrorCode::Permission, "Maglev can't write to that folder. Pick another one.")
+                        EngineError::new(ErrorCode::Permission, "NDM can't write to that folder. Pick another one.")
                     })?;
                     // Same as Move without copying: add the torrent back at the new folder and check it, so
                     // pieces already there are kept. The old files stay where they are.
@@ -4693,7 +4693,7 @@ impl MaglevEngine {
             _ => {
                 return Err(EngineError::new(
                     ErrorCode::InvalidArgument,
-                    "That isn't something Maglev can do with these files",
+                    "That isn't something NDM can do with these files",
                 ))
             }
         }
@@ -4939,7 +4939,7 @@ mod tests {
     fn busy_port_warning_matches_the_contract() {
         assert_eq!(
             busy_port_warning(6881),
-            "Port 6881 is used by another app, so Maglev picked a free port for now. Change it in Settings > Network > Incoming port if you need a fixed one."
+            "Port 6881 is used by another app, so NDM picked a free port for now. Change it in Settings > Network > Incoming port if you need a fixed one."
         );
     }
 

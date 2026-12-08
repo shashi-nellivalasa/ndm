@@ -25,7 +25,7 @@ if (!target) {
 
 const existing = fs.readFileSync(target, 'utf8');
 const pkgMatch = existing.match(/^\s*package\s+([^\r\n;]+)/m);
-const pkg = pkgMatch ? pkgMatch[1].trim() : 'dev.maglev.app';
+const pkg = pkgMatch ? pkgMatch[1].trim() : 'dev.ndm.app';
 
 const kotlin = `package ${pkg}
 

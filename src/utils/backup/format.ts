@@ -5,9 +5,9 @@
 import type { MaglevSettings } from '../../engine/MaglevSettings.types.ts';
 import type { StatsSection } from '../stats/store.ts';
 
-export const BACKUP_FORMAT = 'maglev-backup';
+export const BACKUP_FORMAT = 'ndm-backup';
 export const BACKUP_VERSION = 1;
-export const BACKUP_EXTENSION = '.maglev-backup.json';
+export const BACKUP_EXTENSION = '.ndm-backup.json';
 
 /** The kv keys a backup carries, and which restore part each belongs to. */
 export const PREF_KEYS = {

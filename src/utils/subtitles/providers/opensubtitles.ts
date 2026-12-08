@@ -21,7 +21,7 @@ import type { SubFormat, SubtitleCandidate, SubtitleContext, SubtitlePayload, Su
 
 export const ID = 'opensubtitles';
 export const OPENSUBTITLES_DEFAULT_BASE_URL = 'https://api.opensubtitles.com/api/v1';
-export const DEFAULT_USER_AGENT = 'Maglev v1.4';
+export const DEFAULT_USER_AGENT = 'NDM v1.4';
 
 const SEARCH_CACHE_TTL_MS = 60_000;
 const SEARCH_CACHE_MAX = 40;
@@ -94,7 +94,7 @@ export function setOpenSubtitlesVersion(version: string): void {
 
 export function userAgentFor(version = '1.4'): string {
   const v = version.trim();
-  return v ? `Maglev v${v}` : DEFAULT_USER_AGENT;
+  return v ? `NDM v${v}` : DEFAULT_USER_AGENT;
 }
 
 export function requestHeaders(opts: {

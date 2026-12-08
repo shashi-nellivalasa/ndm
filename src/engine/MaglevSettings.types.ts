@@ -224,9 +224,9 @@ export const DEFAULT_SETTINGS: MaglevSettings = {
   },
   storage: {
     storageMode: 'POSIX',
-    defaultPath: '/storage/emulated/0/Download/Maglev',
+    defaultPath: '/storage/emulated/0/Download/NDM',
     autoMoveCompleted: false,
-    autoMoveDestinationPath: '/storage/emulated/0/Download/MaglevCompleted',
+    autoMoveDestinationPath: '/storage/emulated/0/Download/NDMCompleted',
     preAllocateDisk: true,
     addWithoutAsking: false,
     hideFromGallery: false,

@@ -153,7 +153,7 @@ jobs:
             exit 1
           fi
 
-          OUT_APK="out/Maglev-${SAFE_TAG}-android.apk"
+          OUT_APK="out/NDM-${SAFE_TAG}-android.apk"
 
           if [ -n "$KEYSTORE_B64" ]; then
             printf '%s' "$KEYSTORE_B64" | base64 -d > "${RUNNER_TEMP}/release.keystore"
@@ -167,7 +167,7 @@ jobs:
               -keyalg RSA \
               -keysize 2048 \
               -validity 10000 \
-              -dname "CN=Maglev,O=Maglev,C=US"
+              -dname "CN=NDM,O=Nexus Download Manager,C=US"
             KS="${RUNNER_TEMP}/debug.keystore"
             KEYSTORE_PASS="android"
             KEY_ALIAS="androiddebugkey"
@@ -189,13 +189,13 @@ jobs:
             "${RUNNER_TEMP}/aligned.apk"
 
           apksigner verify --print-certs "$OUT_APK"
-          (cd out && sha256sum "Maglev-${SAFE_TAG}-android.apk" > SHA256SUMS.txt)
+          (cd out && sha256sum "NDM-${SAFE_TAG}-android.apk" > SHA256SUMS.txt)
           ls -lh out/
 
       - name: Upload release workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: maglev-release-${{ steps.meta.outputs.safe_tag }}
+          name: ndm-release-${{ steps.meta.outputs.safe_tag }}
           path: out/*
           if-no-files-found: error
           retention-days: 90
@@ -207,12 +207,12 @@ jobs:
           SAFE_TAG: ${{ steps.meta.outputs.safe_tag }}
         run: |
           set -euo pipefail
-          NOTES="Universal Android APK (\`arm64-v8a\`, \`armeabi-v7a\`, \`x86_64\`) built from \`${TAG}\`."
+          NOTES="Nexus Download Manager (NDM) ${TAG} — Universal Android APK (\`arm64-v8a\`, \`armeabi-v7a\`, \`x86_64\`)."
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" out/* --clobber
           else
             gh release create "$TAG" out/* \
-              --title "Maglev ${TAG}" \
+              --title "NDM ${TAG}" \
               --notes "$NOTES" \
               --generate-notes
           fi

@@ -89,7 +89,7 @@ impl DebridCode {
             DebridCode::NetworkRefused => format!("{n} doesn't allow this network"),
             DebridCode::Gone => format!("This torrent is no longer on {n}"),
             DebridCode::OtherAccount => format!("This was sent with another {n} account"),
-            DebridCode::Unknown => format!("{n} answered in a way Maglev doesn't understand"),
+            DebridCode::Unknown => format!("{n} answered in a way NDM doesn't understand"),
             DebridCode::InvalidSource => "This magnet link isn't valid".to_string(),
             DebridCode::AlreadyOnService => format!("This torrent is already on {n}"),
             DebridCode::NotCached => format!("{n} doesn't have this yet"),

@@ -3187,7 +3187,7 @@ mod tests {
         let known = "0123456789abcdef0123456789abcdef01234567";
         let e = crate::debrid::host::refuse_if_in_maglev(MAGNET, |id| id == known).unwrap_err();
         assert_eq!(e.code, ErrorCode::Duplicate);
-        assert_eq!(e.message, "This torrent is already in Maglev.");
+        assert_eq!(e.message, "This torrent is already in NDM.");
         assert!(crate::debrid::host::refuse_if_in_maglev(MAGNET, |_| false).is_ok());
     }
 

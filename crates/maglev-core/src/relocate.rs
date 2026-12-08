@@ -130,7 +130,7 @@ pub fn move_error(e: &std::io::Error) -> (ErrorCode, String) {
         Some(1) | Some(13) | Some(30) => {
             return (
                 ErrorCode::Permission,
-                "Maglev can't write to that folder. Pick another folder and try again.".to_string(),
+                "NDM can't write to that folder. Pick another folder and try again.".to_string(),
             )
         }
         _ => {}
@@ -138,7 +138,7 @@ pub fn move_error(e: &std::io::Error) -> (ErrorCode, String) {
     if e.kind() == std::io::ErrorKind::PermissionDenied {
         return (
             ErrorCode::Permission,
-            "Maglev can't write to that folder. Pick another folder and try again.".to_string(),
+            "NDM can't write to that folder. Pick another folder and try again.".to_string(),
         );
     }
     (

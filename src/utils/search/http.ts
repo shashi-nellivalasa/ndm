@@ -4,7 +4,7 @@ import { clearanceFor, dropClearance } from './clearance.ts';
 import { decodeWindows1251, isWindows1251 } from './charset.ts';
 
 export const APP_VERSION = '1.4.0';
-export const USER_AGENT = `Maglev/${APP_VERSION} (Desktop; Tauri)`;
+export const USER_AGENT = `NDM/${APP_VERSION} (Desktop; Tauri)`;
 
 export type ProviderErrorKind = 'network' | 'http' | 'blocked' | 'challenge' | 'parse' | 'timeout' | 'cancelled';
 

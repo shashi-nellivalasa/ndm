@@ -69,9 +69,9 @@ pub enum ErrorCode {
 }
 
 /// Copy of the stream errors. `scripts/test-stream-contract.js` checks these strings.
-pub const STREAM_PROTECTED_MSG: &str = "This stream is protected. Maglev can't save it.";
-pub const STREAM_LIVE_MSG: &str = "This is a live stream. Maglev can only save videos that have an end.";
-pub const STREAM_UNSUPPORTED_MSG: &str = "Maglev can't save this kind of stream yet.";
+pub const STREAM_PROTECTED_MSG: &str = "This stream is protected. NDM can't save it.";
+pub const STREAM_LIVE_MSG: &str = "This is a live stream. NDM can only save videos that have an end.";
+pub const STREAM_UNSUPPORTED_MSG: &str = "NDM can't save this kind of stream yet.";
 pub const MUX_FAILED_MSG: &str = "Couldn't join the video and audio. Try again.";
 
 impl ErrorCode {
@@ -180,7 +180,7 @@ impl EngineError {
     /// The torrent is already in Maglev's own engine, so a debrid job would fetch it twice.
     pub fn duplicate_in_maglev(id: impl Into<String>) -> Self {
         Self {
-            message: "This torrent is already in Maglev.".to_string(),
+            message: "This torrent is already in NDM.".to_string(),
             ..Self::duplicate(id)
         }
     }
@@ -299,7 +299,7 @@ pub fn classify_runtime_error(raw: &str) -> (ErrorCode, String) {
     {
         return (
             ErrorCode::Permission,
-            "Maglev can't write to this download folder. Check the folder permission.".to_string(),
+            "NDM can't write to this download folder. Check the folder permission.".to_string(),
         );
     }
     if t.contains("no such file")
