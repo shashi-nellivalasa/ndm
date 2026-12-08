@@ -108,6 +108,8 @@ export function ThemeProvider({ children }: { children: ComponentChildren }) {
 
   useEffect(() => {
     applyCssVars(value.colors, value.fontStyle);
+    document.documentElement.dataset.theme = value.mode;
+    document.documentElement.style.colorScheme = value.dark ? 'dark' : 'light';
   }, [value]);
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;

@@ -7,7 +7,8 @@ Lightweight cross-platform torrent, HTTP/HLS/DASH, and media downloader ported f
 | Platform | Version | Download |
 | --- | --- | --- |
 | **Android** *(Universal: `arm64-v8a`, `armeabi-v7a`, `x86_64`)* | Latest Release | [Latest GitHub Release](https://github.com/shashi-nellivalasa/ndm/releases/latest) |
-| **Android** *(Universal APK)* | `v1.0` | [Maglev-v1.0-android.apk](https://github.com/shashi-nellivalasa/ndm/releases/download/v1.0/Maglev-v1.0-android.apk) |
+| **Android** *(Universal APK)* | `v1.1` | [Maglev-v1.1-android.apk](https://github.com/shashi-nellivalasa/ndm/releases/download/v1.1/Maglev-v1.1-android.apk) |
+| **Android** *(Previous APK)* | `v1.0` | [Maglev-v1.0-android.apk](https://github.com/shashi-nellivalasa/ndm/releases/download/v1.0/Maglev-v1.0-android.apk) |
 | **All Releases & Checksums** | — | [GitHub Releases](https://github.com/shashi-nellivalasa/ndm/releases) |
 | **CI Development Builds** | `main` | [Android CI Artifacts](https://github.com/shashi-nellivalasa/ndm/actions/workflows/ci.yml) |
 

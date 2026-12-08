@@ -36,7 +36,12 @@ export function Toast() {
           {notice.actionLabel}
         </button>
       )}
-      <button class="btn btn-ghost" style={{ minHeight: 28, padding: '0 6px' }} onClick={dismissNotice} aria-label="Close">
+      <button
+        class="icon-btn"
+        style={{ width: 32, height: 32, border: 'none', background: 'transparent' }}
+        onClick={dismissNotice}
+        aria-label="Close"
+      >
         <PixelIcon name="close" size={16} color={colors.textMuted} />
       </button>
     </div>

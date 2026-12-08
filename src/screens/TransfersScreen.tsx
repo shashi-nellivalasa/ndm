@@ -145,15 +145,15 @@ export function TransfersScreen() {
   }
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+    <div class="stack-lg">
       {status.kind === 'unavailable' && (
         <div class="banner" style={{ borderColor: colors.danger }}>
           <PixelIcon name="warning" size={20} color={colors.danger} />
-          <div style={{ flex: 1 }}>
-            <div style={{ fontWeight: 600 }}>The downloader didn't start</div>
+          <div style={{ flex: 1, minWidth: 180 }}>
+            <div style={{ fontWeight: 500 }}>The downloader didn't start</div>
             <div style={{ fontSize: 12, color: colors.textMuted }}>{status.message}</div>
           </div>
-          <button class="btn btn-primary" onClick={() => void restartEngine()}>
+          <button class="btn btn-primary btn-sm" onClick={() => void restartEngine()}>
             Start engine
           </button>
         </div>
@@ -169,65 +169,66 @@ export function TransfersScreen() {
       )}
 
       {clipboardCandidate && (
-        <div class="banner" style={{ borderColor: colors.accent }}>
+        <div class="banner">
           <PixelIcon name="clipboard" size={20} color={colors.accentText} />
-          <div style={{ flex: 1, minWidth: 0 }}>
+          <div style={{ flex: 1, minWidth: 160 }}>
             <div style={{ fontSize: 12, color: colors.textMuted }}>Link on clipboard</div>
             <div class="mono" style={{ fontSize: 12, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
               {clipboardCandidate}
             </div>
           </div>
-          <button
-            class="btn btn-primary"
-            style={{ minHeight: 34, padding: '0 12px', fontSize: 12 }}
-            onClick={() => {
-              const u = clipboardCandidate;
-              setClipboardCandidate(null);
-              setShowAdd({ open: true, initial: u });
-            }}
-          >
-            Add
-          </button>
-          <button class="icon-btn" onClick={() => setClipboardCandidate(null)} aria-label="Dismiss clipboard link">
-            <PixelIcon name="close" size={16} />
-          </button>
+          <div class="row">
+            <button
+              class="btn btn-primary btn-sm"
+              onClick={() => {
+                const u = clipboardCandidate;
+                setClipboardCandidate(null);
+                setShowAdd({ open: true, initial: u });
+              }}
+            >
+              Add
+            </button>
+            <button class="icon-btn" onClick={() => setClipboardCandidate(null)} aria-label="Dismiss clipboard link">
+              <PixelIcon name="close" size={16} />
+            </button>
+          </div>
         </div>
       )}
 
       {/* Speed & action header */}
-      <div class="card" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
-        <div style={{ display: 'flex', gap: 20, alignItems: 'baseline' }}>
+      <div class="card row-between" style={{ gap: 16 }}>
+        <div class="row" style={{ gap: 20 }}>
           <div>
-            <div style={{ fontSize: 11, color: colors.textMuted }}>DOWNLOAD</div>
-            <div class="mono" style={{ fontSize: 20, fontWeight: 700, color: colors.download }}>
+            <div style={{ fontSize: 12, color: colors.textMuted }}>Download</div>
+            <div class="mono" style={{ fontSize: 20, fontWeight: 500, color: colors.download }}>
               ↓ {formatSpeed(totalDownBps)}
             </div>
           </div>
           <div>
-            <div style={{ fontSize: 11, color: colors.textMuted }}>UPLOAD</div>
-            <div class="mono" style={{ fontSize: 20, fontWeight: 700, color: colors.upload }}>
+            <div style={{ fontSize: 12, color: colors.textMuted }}>Upload</div>
+            <div class="mono" style={{ fontSize: 20, fontWeight: 500, color: colors.upload }}>
               ↑ {formatSpeed(totalUpBps)}
             </div>
           </div>
         </div>
-        <div style={{ flex: 1, minWidth: 160, maxWidth: 320 }}>
+        <div style={{ flex: '1 1 160px', minWidth: 160, maxWidth: 320 }}>
           <SpeedChart down={speedHistory.down} up={speedHistory.up} />
         </div>
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          <button class="btn btn-secondary" onClick={() => void pauseAll()} disabled={torrents.length + downloads.length === 0}>
+        <div class="row">
+          <button class="btn btn-secondary btn-sm" onClick={() => void pauseAll()} disabled={torrents.length + downloads.length === 0}>
             <PixelIcon name="pause" size={16} /> Pause all
           </button>
-          <button class="btn btn-secondary" onClick={() => void resumeAll()} disabled={torrents.length + downloads.length === 0}>
+          <button class="btn btn-secondary btn-sm" onClick={() => void resumeAll()} disabled={torrents.length + downloads.length === 0}>
             <PixelIcon name="play" size={16} /> Resume all
           </button>
           <button class="btn btn-primary" onClick={() => setShowAdd({ open: true })}>
-            <PixelIcon name="plus" size={16} /> Add link or torrent
+            <PixelIcon name="plus" size={16} /> Add transfer
           </button>
         </div>
       </div>
 
       {/* Filter & Sort bar */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+      <div class="row-between">
         <div class="pill-bar" style={{ marginBottom: 0 }}>
           {(['all', 'downloading', 'seeding', 'paused', 'done', 'errors'] as Filter[]).map((f) => (
             <button key={f} class={`pill ${filter === f ? 'active' : ''}`} onClick={() => setFilter(f)}>
@@ -235,13 +236,12 @@ export function TransfersScreen() {
             </button>
           ))}
         </div>
-        <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-          <span style={{ fontSize: 12, color: colors.textMuted }}>Sort:</span>
+        <div class="row">
+          <span style={{ fontSize: 12, color: colors.textMuted }}>Sort</span>
           {(['recent', 'name', 'progress', 'downSpeed', 'size'] as SortKey[]).map((k) => (
             <button
               key={k}
-              class={`pill ${sort.key === k ? 'active' : ''}`}
-              style={{ padding: '4px 9px', fontSize: 11 }}
+              class={`pill pill-sm ${sort.key === k ? 'active' : ''}`}
               onClick={() => updateSort(k)}
             >
               {k === 'downSpeed' ? 'Speed' : k.charAt(0).toUpperCase() + k.slice(1)}
@@ -253,13 +253,13 @@ export function TransfersScreen() {
 
       {/* Empty state */}
       {filteredTorrents.length === 0 && filteredDownloads.length === 0 && debridJobs.length === 0 && (
-        <div class="card" style={{ textAlign: 'center', padding: '42px 20px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
+        <div class="card stack-sm" style={{ textAlign: 'center', padding: '40px 20px', alignItems: 'center' }}>
           <PixelIcon name="transfers" size={48} color={colors.textFaint} />
-          <div class="heading" style={{ fontSize: 17 }}>No transfers yet</div>
+          <div class="heading" style={{ fontSize: 16 }}>No transfers yet</div>
           <div style={{ color: colors.textMuted, maxWidth: 360 }}>
-            Paste a magnet link, .torrent file, HTTP file link, HLS/DASH stream, or YouTube/X video to begin.
+            Paste a magnet link, .torrent file, HTTP file link, HLS/DASH stream, or video page URL to begin.
           </div>
-          <button class="btn btn-primary" style={{ marginTop: 6 }} onClick={() => setShowAdd({ open: true })}>
+          <button class="btn btn-primary" style={{ marginTop: 8 }} onClick={() => setShowAdd({ open: true })}>
             <PixelIcon name="plus" size={16} /> Add transfer
           </button>
         </div>
@@ -267,25 +267,25 @@ export function TransfersScreen() {
 
       {/* Debrid jobs */}
       {debridJobs.map((j) => (
-        <div key={j.id} class="card" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
-          <div style={{ minWidth: 0, flex: 1 }}>
-            <div style={{ fontWeight: 600 }}>{j.name}</div>
+        <div key={j.id} class="card transfer-card">
+          <div class="transfer-card-main">
+            <div style={{ fontWeight: 500, wordBreak: 'break-word' }}>{j.name}</div>
             <div class="mono" style={{ fontSize: 12, color: colors.textMuted }}>
               Debrid ({j.service}) · {j.phase}
               {j.cloudProgress !== null ? ` · ${Math.round(j.cloudProgress * 100)}%` : ''}
               {j.error ? ` · ${j.error.message}` : ''}
             </div>
           </div>
-          <div style={{ display: 'flex', gap: 6 }}>
+          <div class="transfer-card-actions">
             {j.phase === 'ask' && (
-              <button class="btn btn-primary" onClick={() => void maglevBridge.debridJobAction(j.id, 'fetch').then(refreshNow)}>
+              <button class="btn btn-primary btn-sm" onClick={() => void maglevBridge.debridJobAction(j.id, 'fetch').then(refreshNow)}>
                 Fetch on cloud
               </button>
             )}
-            <button class="btn btn-secondary" onClick={() => void maglevBridge.debridToTorrent(j.id).then(refreshNow)}>
+            <button class="btn btn-secondary btn-sm" onClick={() => void maglevBridge.debridToTorrent(j.id).then(refreshNow)}>
               Direct P2P
             </button>
-            <button class="icon-btn" onClick={() => void maglevBridge.debridJobAction(j.id, 'forget').then(refreshNow)}>
+            <button class="icon-btn" onClick={() => void maglevBridge.debridJobAction(j.id, 'forget').then(refreshNow)} aria-label="Remove debrid job">
               <PixelIcon name="trash" size={16} color={colors.danger} />
             </button>
           </div>
@@ -353,11 +353,11 @@ export function TransfersScreen() {
             <h2 class="heading" style={{ fontSize: 16 }}>Paste new link for {relinkTarget.name}</h2>
             <input
               class="field mono"
-              placeholder="https://…"
+              placeholder="https://"
               value={relinkUrl}
               onInput={(e) => setRelinkUrl((e.target as HTMLInputElement).value)}
             />
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
+            <div class="row" style={{ justifyContent: 'flex-end' }}>
               <button class="btn btn-ghost" onClick={() => setRelinkTarget(null)}>Cancel</button>
               <button class="btn btn-primary" onClick={() => void submitRelink()}>Resume download</button>
             </div>
@@ -414,8 +414,8 @@ function TorrentCard({
 
   return (
     <div
-      class="card row-interactive"
-      style={{ display: 'flex', alignItems: 'center', gap: 12, cursor: 'pointer' }}
+      class="card row-interactive transfer-card"
+      style={{ cursor: 'pointer' }}
       onClick={onOpenDetail}
     >
       {showIcon && (
@@ -425,8 +425,8 @@ function TorrentCard({
           color={barColor}
         />
       )}
-      <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 6 }}>
-        <div style={{ fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+      <div class="transfer-card-main">
+        <div style={{ fontWeight: 500, wordBreak: 'break-word' }}>
           {t.name}
         </div>
         <div class="progress-track">
@@ -436,10 +436,10 @@ function TorrentCard({
           {statusText}
         </div>
       </div>
-      <div style={{ display: 'flex', gap: 6 }} onClick={(e) => e.stopPropagation()}>
+      <div class="transfer-card-actions" onClick={(e) => e.stopPropagation()}>
         {t.state === 'PAUSED' ? (
           t.pausedBy && t.pausedBy !== 'user' ? (
-            <button class="btn btn-secondary" style={{ minHeight: 34, padding: '0 10px', fontSize: 12 }} onClick={onResumeAnyway}>
+            <button class="btn btn-secondary btn-sm" onClick={onResumeAnyway}>
               Resume anyway
             </button>
           ) : (
@@ -514,10 +514,10 @@ function DownloadCard({
   const isVideo = VIDEO_EXT.test(d.name);
 
   return (
-    <div class="card" style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+    <div class="card transfer-card">
       {showIcon && <PixelIcon name={d.stream ? 'stream' : FILE_ICON[fileKind(d.name)]} size={24} color={barColor} />}
-      <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 6 }}>
-        <div style={{ fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+      <div class="transfer-card-main">
+        <div style={{ fontWeight: 500, wordBreak: 'break-word' }}>
           {d.name}
         </div>
         <div class="progress-track">
@@ -527,9 +527,9 @@ function DownloadCard({
           {statusLine}
         </div>
       </div>
-      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+      <div class="transfer-card-actions">
         {d.state === 'needs_link' && (
-          <button class="btn btn-primary" style={{ minHeight: 34, padding: '0 10px', fontSize: 12 }} onClick={onRelink}>
+          <button class="btn btn-primary btn-sm" onClick={onRelink}>
             Paste new link
           </button>
         )}
@@ -540,7 +540,7 @@ function DownloadCard({
         )}
         {d.state === 'paused' && (
           d.pausedBy && d.pausedBy !== 'user' ? (
-            <button class="btn btn-secondary" style={{ minHeight: 34, padding: '0 10px', fontSize: 12 }} onClick={onResumeAnyway}>
+            <button class="btn btn-secondary btn-sm" onClick={onResumeAnyway}>
               Resume anyway
             </button>
           ) : (

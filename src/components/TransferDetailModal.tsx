@@ -192,38 +192,36 @@ export function TransferDetailModal({
         </div>
 
         {tab === 'files' && (
-          <div style={{ maxHeight: 280, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 6 }}>
+          <div class="stack-xs" style={{ maxHeight: 280, overflowY: 'auto' }}>
             {detail.files.map((f) => {
               const done = f.length > 0 && f.progressBytes >= f.length;
               const isVideo = VIDEO_EXT_RE.test(f.path);
               const fullPath = `${snap.outputFolder.replace(/[/\\]+$/, '')}/${f.path}`;
               const fileName = f.path.split(/[/\\]/).pop() || f.path;
               return (
-                <div key={f.index} class="card" style={{ padding: '10px 12px', display: 'flex', flexDirection: 'column', gap: 6 }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                <div key={f.index} class="card-compact stack-xs">
+                  <div class="row-between" style={{ alignItems: 'flex-start', gap: 8 }}>
                     <span class="mono" style={{ fontSize: 12, wordBreak: 'break-word', flex: 1 }}>{f.path}</span>
-                    <span class="mono" style={{ fontSize: 11, color: colors.textMuted }}>
+                    <span class="mono" style={{ fontSize: 12, color: colors.textMuted, flexShrink: 0 }}>
                       {formatBytes(f.progressBytes)} / {formatBytes(f.length)}
                     </span>
                   </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-                    <div style={{ display: 'flex', gap: 4 }}>
+                  <div class="row-between">
+                    <div class="row" style={{ gap: 4 }}>
                       {(['first', 'normal', 'skip'] as FilePriority[]).map((p) => (
                         <button
                           key={p}
-                          class={`pill ${f.priority === p ? 'active' : ''}`}
-                          style={{ padding: '2px 8px', fontSize: 11 }}
+                          class={`pill pill-sm ${f.priority === p ? 'active' : ''}`}
                           onClick={() => void setFilePriority(f.index, p)}
                         >
-                          {p}
+                          {p.charAt(0).toUpperCase() + p.slice(1)}
                         </button>
                       ))}
                     </div>
-                    <div style={{ display: 'flex', gap: 6 }}>
+                    <div class="row">
                       {(done || f.streamReadyBytes > 0) && (
                         <button
-                          class="btn btn-secondary"
-                          style={{ minHeight: 28, padding: '0 10px', fontSize: 12 }}
+                          class="btn btn-secondary btn-sm"
                           onClick={() => void playOrOpenFile(f.index, f.path, done)}
                         >
                           {done ? 'Open' : 'Stream'}
@@ -231,8 +229,7 @@ export function TransferDetailModal({
                       )}
                       {done && isVideo && (
                         <button
-                          class="btn btn-secondary"
-                          style={{ minHeight: 28, padding: '0 10px', fontSize: 12 }}
+                          class="btn btn-secondary btn-sm"
                           onClick={() => setSubTarget({ path: fullPath, name: fileName, bytes: f.length })}
                         >
                           Find subtitles
@@ -268,23 +265,24 @@ export function TransferDetailModal({
         )}
 
         {tab === 'trackers' && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-            <div style={{ display: 'flex', gap: 8 }}>
+          <div class="stack-sm">
+            <div class="row">
               <input
                 class="field mono"
-                placeholder="Add tracker URL (udp:// or https://)"
+                style={{ flex: '1 1 200px' }}
+                placeholder="Tracker URL (udp:// or https://)"
                 value={trackerInput}
                 onInput={(e) => setTrackerInput((e.target as HTMLInputElement).value)}
               />
-              <button class="btn btn-secondary" onClick={() => void addTracker()}>Add</button>
-              <button class="btn btn-secondary" onClick={() => void maglevBridge.reannounce(id)}>Reannounce</button>
+              <button class="btn btn-secondary btn-sm" onClick={() => void addTracker()}>Add</button>
+              <button class="btn btn-secondary btn-sm" onClick={() => void maglevBridge.reannounce(id)}>Reannounce</button>
             </div>
-            <div style={{ maxHeight: 220, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 6 }}>
+            <div class="stack-xs" style={{ maxHeight: 220, overflowY: 'auto' }}>
               {detail.trackers.map((t) => (
-                <div key={t.url} class="card" style={{ padding: '8px 12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                <div key={t.url} class="card-compact row-between" style={{ gap: 8 }}>
                   <div style={{ minWidth: 0, flex: 1 }}>
                     <div class="mono" style={{ fontSize: 12, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{t.url}</div>
-                    <div style={{ fontSize: 11, color: t.status === 'error' ? colors.danger : colors.textMuted }}>
+                    <div style={{ fontSize: 12, color: t.status === 'error' ? colors.danger : colors.textMuted }}>
                       {t.status} {t.message ? `· ${t.message}` : ''}
                     </div>
                   </div>
@@ -298,28 +296,28 @@ export function TransferDetailModal({
         )}
 
         {tab === 'pieces' && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <div class="stack-md">
             <PiecesMatrix grid={grid} />
-            <div class="mono" style={{ fontSize: 12, color: colors.textMuted }}>
-              {detail.pieceCount} pieces · {formatBytes(detail.pieceLength)} each · Info hash: {snap.id}
+            <div class="mono" style={{ fontSize: 12, color: colors.textMuted, wordBreak: 'break-word' }}>
+              {detail.pieceCount} pieces · {formatBytes(detail.pieceLength)} each · Info hash {snap.id}
             </div>
-            <div class="card" style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-              <span style={{ fontSize: 12, color: colors.textMuted }}>Speed limits (KB/s, 0 = unlimited):</span>
+            <div class="card-compact row">
+              <span style={{ fontSize: 12, color: colors.textMuted }}>Speed limits (KB/s, 0 = unlimited)</span>
               <input
                 class="field mono"
-                style={{ width: 90 }}
+                style={{ width: 88 }}
                 placeholder="Down"
                 value={downLimitKbps}
                 onInput={(e) => setDownLimitKbps((e.target as HTMLInputElement).value)}
               />
               <input
                 class="field mono"
-                style={{ width: 90 }}
+                style={{ width: 88 }}
                 placeholder="Up"
                 value={upLimitKbps}
                 onInput={(e) => setUpLimitKbps((e.target as HTMLInputElement).value)}
               />
-              <button class="btn btn-secondary" onClick={() => void applyLimits()}>Save limits</button>
+              <button class="btn btn-secondary btn-sm" onClick={() => void applyLimits()}>Save limits</button>
             </div>
           </div>
         )}

@@ -178,19 +178,20 @@ export function SearchScreen() {
   const riskySet = useMemo(() => new Set(PROVIDERS.filter((p) => p.unsafeReason).map((p) => p.id)), []);
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-      <div class="card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-        <div style={{ display: 'flex', gap: 8 }}>
+    <div class="stack-lg">
+      <div class="card stack-md">
+        <div class="row">
           <input
             class="field"
-            placeholder="Search 40+ public torrent sources…"
+            style={{ flex: '1 1 200px' }}
+            placeholder="Search torrents"
             value={query}
             onInput={(e) => setQuery((e.target as HTMLInputElement).value)}
             onKeyDown={(e) => e.key === 'Enter' && void runSearch()}
           />
           <button class="btn btn-primary" onClick={() => void runSearch()} disabled={searching}>
             <PixelIcon name="search" size={16} />
-            {searching ? 'Searching…' : 'Search'}
+            {searching ? 'Searching' : 'Search'}
           </button>
           <button class="btn btn-secondary" onClick={saveWatch} disabled={!query.trim()} title="Save as Watch">
             <PixelIcon name="bell" size={16} /> Watch
@@ -212,42 +213,45 @@ export function SearchScreen() {
           ))}
         </div>
 
-        <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
-          <span style={{ fontSize: 12, color: colors.textMuted }}>Sort:</span>
-          {(['best', 'seeders', 'newest', 'size', 'name'] as SortKey[]).map((k) => (
-            <button
-              key={k}
-              class={`pill ${prefs.sort === k ? 'active' : ''}`}
-              style={{ padding: '3px 9px', fontSize: 11 }}
-              onClick={() => updatePrefs({ sort: k })}
-            >
-              {k}
-            </button>
-          ))}
-          <span style={{ fontSize: 12, color: colors.textMuted, marginLeft: 8 }}>Size (MB):</span>
-          <input
-            class="field mono"
-            style={{ width: 76, padding: '5px 8px', fontSize: 12 }}
-            placeholder="Min"
-            value={minMb}
-            onInput={(e) => setMinMb((e.target as HTMLInputElement).value)}
-          />
-          <input
-            class="field mono"
-            style={{ width: 76, padding: '5px 8px', fontSize: 12 }}
-            placeholder="Max"
-            value={maxMb}
-            onInput={(e) => setMaxMb((e.target as HTMLInputElement).value)}
-          />
+        <div class="row-between">
+          <div class="row">
+            <span style={{ fontSize: 12, color: colors.textMuted }}>Sort</span>
+            {(['best', 'seeders', 'newest', 'size', 'name'] as SortKey[]).map((k) => (
+              <button
+                key={k}
+                class={`pill pill-sm ${prefs.sort === k ? 'active' : ''}`}
+                onClick={() => updatePrefs({ sort: k })}
+              >
+                {k.charAt(0).toUpperCase() + k.slice(1)}
+              </button>
+            ))}
+          </div>
+          <div class="row">
+            <span style={{ fontSize: 12, color: colors.textMuted }}>Size (MB)</span>
+            <input
+              class="field mono"
+              style={{ width: 76, padding: '6px 8px', fontSize: 12 }}
+              placeholder="Min"
+              value={minMb}
+              onInput={(e) => setMinMb((e.target as HTMLInputElement).value)}
+            />
+            <input
+              class="field mono"
+              style={{ width: 76, padding: '6px 8px', fontSize: 12 }}
+              placeholder="Max"
+              value={maxMb}
+              onInput={(e) => setMaxMb((e.target as HTMLInputElement).value)}
+            />
+          </div>
         </div>
       </div>
 
       {/* Recents & Watches when idle */}
       {results.length === 0 && !searching && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <div class="stack-md">
           {prefs.recents.length > 0 && (
             <div class="card">
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
+              <div class="row-between" style={{ marginBottom: 8 }}>
                 <span style={{ fontSize: 12, color: colors.textMuted }}>Recent searches</span>
                 <button
                   style={{ fontSize: 12, color: colors.textMuted }}
@@ -256,11 +260,11 @@ export function SearchScreen() {
                   Clear
                 </button>
               </div>
-              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+              <div class="row">
                 {prefs.recents.map((r) => (
                   <button
                     key={r}
-                    class="pill"
+                    class="pill pill-sm"
                     onClick={() => {
                       setQuery(r);
                       void runSearch(r, category);
@@ -276,18 +280,18 @@ export function SearchScreen() {
           {watches.length > 0 && (
             <div class="card">
               <div style={{ fontSize: 12, color: colors.textMuted, marginBottom: 8 }}>Watches</div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+              <div class="stack-xs">
                 {watches.map((w) => (
-                  <div key={w.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+                  <div key={w.id} class="row-between">
                     <button
-                      style={{ textAlign: 'left', fontWeight: 600 }}
+                      style={{ textAlign: 'left', fontWeight: 500, flex: 1, minWidth: 0 }}
                       onClick={() => {
                         setQuery(w.query);
                         setCategory(w.category);
                         void runSearch(w.query, w.category);
                       }}
                     >
-                      {w.query} <span class="mono" style={{ fontSize: 11, color: colors.textMuted }}>({w.category})</span>
+                      {w.query} <span class="mono" style={{ fontSize: 12, color: colors.textMuted }}>({w.category})</span>
                     </button>
                     <button class="icon-btn" onClick={() => removeWatch(w.id)} aria-label="Remove watch">
                       <PixelIcon name="trash" size={16} color={colors.danger} />
@@ -302,16 +306,12 @@ export function SearchScreen() {
 
       {/* Source progress strip */}
       {sources.length > 0 && (
-        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+        <div class="row">
           {sources.map((s) => (
             <span
               key={s.providerId}
-              class="mono"
+              class="mono pill pill-sm"
               style={{
-                fontSize: 11,
-                padding: '2px 8px',
-                borderRadius: 999,
-                border: `1px solid ${colors.border}`,
                 color:
                   s.state === 'done'
                     ? colors.success
@@ -329,28 +329,27 @@ export function SearchScreen() {
       )}
 
       {/* Results list */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+      <div class="stack-sm">
         {filtered.map((r) => {
           const allRisky = prefs.warnUnsafe && r.sources.every((s) => riskySet.has(s));
           return (
-            <div key={r.infoHash} class="card" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
-              <div style={{ minWidth: 0, flex: 1 }}>
-                <div style={{ fontWeight: 600, wordBreak: 'break-word' }}>{r.name}</div>
-                <div class="mono" style={{ fontSize: 12, color: colors.textMuted, marginTop: 4 }}>
+            <div key={r.infoHash} class="card transfer-card">
+              <div class="transfer-card-main">
+                <div style={{ fontWeight: 500, wordBreak: 'break-word' }}>{r.name}</div>
+                <div class="mono" style={{ fontSize: 12, color: colors.textMuted }}>
                   {r.sizeBytes ? formatBytes(r.sizeBytes) : '—'}
                   {r.seeders !== undefined ? ` · ${r.seeders} seeds` : ''}
                   {` · ${r.sources.join(', ')}`}
                 </div>
                 {allRisky && (
-                  <div style={{ fontSize: 11, color: colors.warning, marginTop: 4 }}>
-                    Warning: this source is known for unverified uploads.
+                  <div style={{ fontSize: 12, color: colors.warning }}>
+                    Unverified upload source
                   </div>
                 )}
               </div>
-              <div style={{ display: 'flex', gap: 6 }}>
+              <div class="transfer-card-actions">
                 <button
-                  class="btn btn-primary"
-                  style={{ minHeight: 34, padding: '0 12px', fontSize: 12 }}
+                  class="btn btn-primary btn-sm"
                   onClick={() => void quickAdd(r)}
                 >
                   <PixelIcon name="download" size={16} /> Add
@@ -358,6 +357,7 @@ export function SearchScreen() {
                 <button
                   class="icon-btn"
                   title="Choose files first"
+                  aria-label="Choose files first"
                   onClick={async () => {
                     try {
                       const resolved = await resolveResult(r, new AbortController().signal, extraProviders);

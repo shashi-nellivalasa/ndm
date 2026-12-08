@@ -72,6 +72,7 @@ export function SettingsScreen({ onAssistantToggle }: { onAssistantToggle: () =>
   const osPrefs = useOpenSubtitlesPrefs();
 
   const [section, setSection] = useState<SectionId>('interface');
+  const [mobileView, setMobileView] = useState<'list' | 'detail'>('list');
   const [filter, setFilter] = useState('');
   const [effCfg, setEffCfg] = useState<EffectiveConfig | null>(null);
   const [ytStatus, setYtStatus] = useState<{
@@ -231,61 +232,75 @@ export function SettingsScreen({ onAssistantToggle }: { onAssistantToggle: () =>
     }
   }
 
+  const activeSectionMeta = SECTIONS.find((s) => s.id === section) ?? SECTIONS[0];
+
   return (
-    <div style={{ display: 'flex', gap: 16, alignItems: 'flex-start', flexWrap: 'wrap' }}>
+    <div class="settings-layout" data-mobile-view={mobileView}>
       {/* Settings navigation */}
-      <div style={{ width: 250, flexShrink: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
+      <div class="settings-rail">
         <input
           class="field"
-          placeholder="Search settings…"
+          placeholder="Search settings"
           value={filter}
           onInput={(e) => setFilter((e.target as HTMLInputElement).value)}
         />
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+        <div class="stack-xs">
           {visibleSections.map((s) => (
             <button
               key={s.id}
-              class={`card row-interactive ${section === s.id ? 'selected' : ''}`}
-              style={{ textAlign: 'left', padding: '10px 12px' }}
-              onClick={() => setSection(s.id)}
+              class={`card-compact row-interactive ${section === s.id ? 'selected' : ''}`}
+              style={{ textAlign: 'left', padding: '12px' }}
+              onClick={() => {
+                setSection(s.id);
+                setMobileView('detail');
+              }}
             >
-              <div style={{ fontWeight: 600, fontSize: 13 }}>{s.label}</div>
-              <div style={{ fontSize: 11, color: colors.textMuted }}>{s.desc}</div>
+              <div style={{ fontWeight: 500, fontSize: 13, color: section === s.id ? colors.accentText : colors.text }}>
+                {s.label}
+              </div>
+              <div style={{ fontSize: 12, color: colors.textMuted, marginTop: 2 }}>{s.desc}</div>
             </button>
           ))}
         </div>
       </div>
 
       {/* Section detail panel */}
-      <div style={{ flex: 1, minWidth: 280, display: 'flex', flexDirection: 'column', gap: 12 }}>
+      <div class="settings-detail">
+        <button
+          class="btn btn-secondary btn-sm settings-mobile-back"
+          onClick={() => setMobileView('list')}
+        >
+          <PixelIcon name="back" size={16} /> All settings · {activeSectionMeta.label}
+        </button>
+
         {effCfg?.restartPending && (
           <div class="banner" style={{ borderColor: colors.warning }}>
             <PixelIcon name="warning" size={20} color={colors.warning} />
-            <span style={{ flex: 1, fontSize: 13 }}>Some network changes take effect after restarting the engine.</span>
-            <button class="btn btn-primary" onClick={() => void restartEngine()}>Restart now</button>
+            <span style={{ flex: 1, minWidth: 180, fontSize: 13 }}>Some network changes take effect after restarting the engine.</span>
+            <button class="btn btn-primary btn-sm" onClick={() => void restartEngine()}>Restart now</button>
           </div>
         )}
 
         {section === 'interface' && (
-          <div class="card" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <div class="card stack-md">
             <h3 class="heading" style={{ fontSize: 16 }}>Interface</h3>
-            <div>
-              <div style={{ fontSize: 12, color: colors.textMuted, marginBottom: 6 }}>Theme</div>
-              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <div class="stack-xs">
+              <div style={{ fontSize: 12, color: colors.textMuted }}>Theme</div>
+              <div class="row">
                 {(['oled', 'dim', 'light', 'system'] as AppearanceMode[]).map((m) => (
                   <button
                     key={m}
                     class={`pill ${settings.appearance.mode === m ? 'active' : ''}`}
                     onClick={() => updateSettings({ appearance: { ...settings.appearance, mode: m } })}
                   >
-                    {m.toUpperCase()}
+                    {m === 'oled' ? 'OLED' : m.charAt(0).toUpperCase() + m.slice(1)}
                   </button>
                 ))}
               </div>
             </div>
-            <div>
-              <div style={{ fontSize: 12, color: colors.textMuted, marginBottom: 6 }}>Accent colour</div>
-              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <div class="stack-xs">
+              <div style={{ fontSize: 12, color: colors.textMuted }}>Accent colour</div>
+              <div class="row">
                 {(Object.keys(accents) as AccentName[]).map((a) => (
                   <button
                     key={a}
@@ -295,28 +310,27 @@ export function SettingsScreen({ onAssistantToggle }: { onAssistantToggle: () =>
                     <span
                       style={{
                         display: 'inline-block',
-                        width: 10,
-                        height: 10,
+                        width: 8,
+                        height: 8,
                         borderRadius: 999,
                         background: accents[a].bright,
-                        marginRight: 6,
                       }}
                     />
-                    {a}
+                    {a.charAt(0).toUpperCase() + a.slice(1)}
                   </button>
                 ))}
               </div>
             </div>
-            <div>
-              <div style={{ fontSize: 12, color: colors.textMuted, marginBottom: 6 }}>Font style</div>
-              <div style={{ display: 'flex', gap: 8 }}>
+            <div class="stack-xs">
+              <div style={{ fontSize: 12, color: colors.textMuted }}>Font style</div>
+              <div class="row">
                 {FONT_STYLES.map((fs: FontStyleName) => (
                   <button
                     key={fs}
                     class={`pill ${settings.appearance.fontStyle === fs ? 'active' : ''}`}
                     onClick={() => updateSettings({ appearance: { ...settings.appearance, fontStyle: fs } })}
                   >
-                    {fs}
+                    {fs.charAt(0).toUpperCase() + fs.slice(1)}
                   </button>
                 ))}
               </div>
@@ -330,16 +344,16 @@ export function SettingsScreen({ onAssistantToggle }: { onAssistantToggle: () =>
         )}
 
         {section === 'storage' && (
-          <div class="card" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <div class="card stack-md">
             <h3 class="heading" style={{ fontSize: 16 }}>Storage & folders</h3>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
-              <div style={{ minWidth: 0 }}>
+            <div class="row-between">
+              <div style={{ minWidth: 0, flex: '1 1 200px' }}>
                 <div style={{ fontSize: 12, color: colors.textMuted }}>Download folder</div>
                 <div class="mono" style={{ fontSize: 13, wordBreak: 'break-all' }}>
                   {settings.downloadFolder?.uri || settings.storage.defaultPath}
                 </div>
               </div>
-              <button class="btn btn-secondary" onClick={() => void pickDownloadFolder()}>Change</button>
+              <button class="btn btn-secondary btn-sm" onClick={() => void pickDownloadFolder()}>Change</button>
             </div>
             <ToggleRow
               label="Sort downloads into subfolders by type"
@@ -354,10 +368,10 @@ export function SettingsScreen({ onAssistantToggle }: { onAssistantToggle: () =>
               }
             />
             {settings.storage.sortByType.enabled && (
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))', gap: 8 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))', gap: 8 }}>
                 {SORT_CATEGORY_IDS.map((cat) => (
                   <div key={cat}>
-                    <div style={{ fontSize: 11, color: colors.textMuted, marginBottom: 4 }}>{cat}</div>
+                    <div style={{ fontSize: 12, color: colors.textMuted, marginBottom: 4 }}>{cat}</div>
                     <input
                       class="field mono"
                       value={settings.storage.sortByType.folders[cat]}
@@ -384,7 +398,7 @@ export function SettingsScreen({ onAssistantToggle }: { onAssistantToggle: () =>
         )}
 
         {section === 'speed' && (
-          <div class="card" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <div class="card stack-md">
             <h3 class="heading" style={{ fontSize: 16 }}>Speed & queue</h3>
             <NumberRow
               label="Download speed limit (KB/s, 0 = unlimited)"
@@ -422,9 +436,9 @@ export function SettingsScreen({ onAssistantToggle }: { onAssistantToggle: () =>
               value={settings.bandwidth.maxActiveUploads}
               onCommit={(v) => updateSettings({ bandwidth: { ...settings.bandwidth, maxActiveUploads: Math.max(0, v) } })}
             />
-            <div>
-              <div style={{ fontSize: 12, color: colors.textMuted, marginBottom: 6 }}>Seed ratio limit</div>
-              <div style={{ display: 'flex', gap: 6 }}>
+            <div class="stack-xs">
+              <div style={{ fontSize: 12, color: colors.textMuted }}>Seed ratio limit</div>
+              <div class="row">
                 {([0, 1.0, 1.5, 2.0, 3.0] as SeedingRatioLimit[]).map((r) => (
                   <button
                     key={r}
@@ -436,9 +450,9 @@ export function SettingsScreen({ onAssistantToggle }: { onAssistantToggle: () =>
                 ))}
               </div>
             </div>
-            <div>
-              <div style={{ fontSize: 12, color: colors.textMuted, marginBottom: 6 }}>Stop seeding after</div>
-              <div style={{ display: 'flex', gap: 6 }}>
+            <div class="stack-xs">
+              <div style={{ fontSize: 12, color: colors.textMuted }}>Stop seeding after</div>
+              <div class="row">
                 {([0, 3600, 21600, 86400] as SeedingDurationLimit[]).map((d) => (
                   <button
                     key={d}
@@ -450,9 +464,9 @@ export function SettingsScreen({ onAssistantToggle }: { onAssistantToggle: () =>
                 ))}
               </div>
             </div>
-            <div>
-              <div style={{ fontSize: 12, color: colors.textMuted, marginBottom: 6 }}>Stop waiting for peers after</div>
-              <div style={{ display: 'flex', gap: 6 }}>
+            <div class="stack-xs">
+              <div style={{ fontSize: 12, color: colors.textMuted }}>Stop waiting for peers after</div>
+              <div class="row">
                 {([10, 30, 60, 360, 0] as PeerTimeoutMins[]).map((m) => (
                   <button
                     key={m}
@@ -468,7 +482,7 @@ export function SettingsScreen({ onAssistantToggle }: { onAssistantToggle: () =>
         )}
 
         {section === 'network' && (
-          <div class="card" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <div class="card stack-md">
             <h3 class="heading" style={{ fontSize: 16 }}>Network & rules</h3>
             <NumberRow
               label="Listening port (0 = random)"
@@ -495,16 +509,16 @@ export function SettingsScreen({ onAssistantToggle }: { onAssistantToggle: () =>
               checked={settings.network.wifiOnly}
               onToggle={(v) => updateSettings({ network: { ...settings.network, wifiOnly: v } })}
             />
-            <div>
-              <div style={{ fontSize: 12, color: colors.textMuted, marginBottom: 6 }}>Encryption</div>
-              <div style={{ display: 'flex', gap: 6 }}>
+            <div class="stack-xs">
+              <div style={{ fontSize: 12, color: colors.textMuted }}>Encryption</div>
+              <div class="row">
                 {(['REQUIRED', 'PREFERRED', 'DISABLED'] as EncryptionMode[]).map((e) => (
                   <button
                     key={e}
                     class={`pill ${settings.network.encryption === e ? 'active' : ''}`}
                     onClick={() => updateSettings({ network: { ...settings.network, encryption: e } })}
                   >
-                    {e}
+                    {e.charAt(0) + e.slice(1).toLowerCase()}
                   </button>
                 ))}
               </div>
@@ -517,9 +531,10 @@ export function SettingsScreen({ onAssistantToggle }: { onAssistantToggle: () =>
               }
             />
             {settings.network.proxy.enabled && (
-              <div style={{ display: 'flex', gap: 8 }}>
+              <div class="row">
                 <input
                   class="field mono"
+                  style={{ flex: '1 1 160px' }}
                   placeholder="127.0.0.1"
                   value={settings.network.proxy.host}
                   onInput={(e) =>
@@ -530,7 +545,7 @@ export function SettingsScreen({ onAssistantToggle }: { onAssistantToggle: () =>
                 />
                 <input
                   class="field mono"
-                  style={{ width: 100 }}
+                  style={{ width: 96 }}
                   value={String(settings.network.proxy.port)}
                   onInput={(e) =>
                     updateSettings({
@@ -595,9 +610,10 @@ export function SettingsScreen({ onAssistantToggle }: { onAssistantToggle: () =>
               checked={settings.subtitles.enabled}
               onToggle={(v) => updateSettings({ subtitles: { ...settings.subtitles, enabled: v } })}
             />
-            <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+            <div class="row">
               <input
                 class="field mono"
+                style={{ flex: '1 1 200px' }}
                 placeholder="OpenSubtitles.com API key (optional)"
                 value={osKeyInput}
                 onInput={(e) => setOsKeyInput((e.target as HTMLInputElement).value)}
@@ -753,9 +769,10 @@ export function SettingsScreen({ onAssistantToggle }: { onAssistantToggle: () =>
                 </button>
               ))}
             </div>
-            <div style={{ display: 'flex', gap: 8 }}>
+            <div class="row">
               <input
                 class="field mono"
+                style={{ flex: '1 1 200px' }}
                 type="password"
                 placeholder={`Paste ${debridSvc} API key`}
                 value={debridKey}
@@ -856,9 +873,10 @@ export function SettingsScreen({ onAssistantToggle }: { onAssistantToggle: () =>
                 saveAssistantUiPrefs(next);
               }}
             />
-            <div style={{ display: 'flex', gap: 8 }}>
+            <div class="row">
               <input
                 class="field mono"
+                style={{ flex: '1 1 200px' }}
                 type="password"
                 placeholder="API key (stored locally, never exported)"
                 value={asstKey}

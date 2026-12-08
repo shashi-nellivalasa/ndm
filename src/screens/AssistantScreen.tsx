@@ -229,7 +229,7 @@ export function AssistantScreen() {
   }
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', gap: 12 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, gap: 12 }}>
       {hasKey === false && (
         <div class="banner" style={{ borderColor: colors.warning }}>
           <PixelIcon name="assistant" size={20} color={colors.warning} />
@@ -239,34 +239,34 @@ export function AssistantScreen() {
         </div>
       )}
 
-      <div class="card" style={{ flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 10 }}>
+      <div class="card stack-sm" style={{ flex: 1, minHeight: 0, overflowY: 'auto' }}>
         {messages.length === 0 ? (
           <div style={{ color: colors.textMuted, textAlign: 'center', margin: 'auto', maxWidth: 380 }}>
-            Ask Maglev Assistant to find Linux ISOs, inspect stalled transfers, or propose actions. Nothing runs without your confirmation.
+            Ask Assistant to find Linux ISOs, inspect stalled transfers, or propose actions. Nothing runs without your confirmation.
           </div>
         ) : (
           messages.map((m) => (
             <div
               key={m.id}
-              class="card"
+              class="card-compact"
               style={{
                 alignSelf: m.role === 'user' ? 'flex-end' : 'flex-start',
-                maxWidth: '85%',
+                maxWidth: '88%',
                 background: m.role === 'user' ? colors.selBg : colors.surfaceRaised,
                 borderColor: m.role === 'user' ? colors.selBorder : colors.border,
               }}
             >
               <div style={{ whiteSpace: 'pre-wrap', fontSize: 13 }}>{m.text || '…'}</div>
               {m.proposal && (
-                <div style={{ marginTop: 8, display: 'flex', flexDirection: 'column', gap: 8 }}>
-                  <pre class="mono" style={{ fontSize: 11, color: colors.textMuted, overflowX: 'auto' }}>
+                <div class="stack-sm" style={{ marginTop: 8 }}>
+                  <pre class="mono" style={{ fontSize: 12, color: colors.textMuted, overflowX: 'auto' }}>
                     {JSON.stringify(m.proposal.args, null, 2)}
                   </pre>
                   {m.proposal.status === 'pending' ? (
-                    <div style={{ display: 'flex', gap: 8 }}>
-                      <button class="btn btn-primary" onClick={() => void confirmProposal(m.id)}>Approve</button>
+                    <div class="row">
+                      <button class="btn btn-primary btn-sm" onClick={() => void confirmProposal(m.id)}>Approve</button>
                       <button
-                        class="btn btn-ghost"
+                        class="btn btn-ghost btn-sm"
                         onClick={() =>
                           setMessages((prev) =>
                             prev.map((x) =>
@@ -281,8 +281,8 @@ export function AssistantScreen() {
                       </button>
                     </div>
                   ) : (
-                    <div class="mono" style={{ fontSize: 11, color: colors.accentText }}>
-                      {m.proposal.status.toUpperCase()}
+                    <div class="mono" style={{ fontSize: 12, color: colors.accentText }}>
+                      {m.proposal.status.charAt(0).toUpperCase() + m.proposal.status.slice(1)}
                     </div>
                   )}
                 </div>
@@ -292,10 +292,11 @@ export function AssistantScreen() {
         )}
       </div>
 
-      <div style={{ display: 'flex', gap: 8 }}>
+      <div class="row" style={{ flexWrap: 'nowrap' }}>
         <input
           class="field"
-          placeholder="Ask Maglev Assistant…"
+          style={{ flex: 1 }}
+          placeholder="Ask Assistant"
           value={input}
           onInput={(e) => setInput((e.target as HTMLInputElement).value)}
           onKeyDown={(e) => {

@@ -148,44 +148,46 @@ export function SubtitleModal({
           </div>
         ) : (
           <>
-            <div style={{ display: 'flex', gap: 8 }}>
+            <div class="row">
               <input
                 class="field"
+                style={{ flex: '1 1 200px' }}
+                placeholder="Search subtitles"
                 value={queryName}
                 onInput={(e) => setQueryName((e.target as HTMLInputElement).value)}
               />
               <button class="btn btn-secondary" onClick={() => void runSearch()} disabled={searching}>
-                {searching ? 'Searching…' : 'Search'}
+                {searching ? 'Searching' : 'Search'}
               </button>
             </div>
-            <div class="mono" style={{ fontSize: 11, color: colors.textMuted }}>
+            <div class="mono" style={{ fontSize: 12, color: colors.textMuted }}>
               {statuses.filter((s) => s.state === 'done' || s.state === 'empty').length} / {statuses.length} sources answered
             </div>
             {error && <div style={{ color: colors.warning, fontSize: 13 }}>{error}</div>}
-            <div style={{ maxHeight: 280, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 6 }}>
+            <div class="stack-xs" style={{ maxHeight: 280, overflowY: 'auto' }}>
               {results.map((r) => (
                 <div
                   key={`${r.candidate.providerId}:${r.candidate.id}`}
-                  class="card"
-                  style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, padding: '10px 12px' }}
+                  class="card-compact transfer-card"
                 >
-                  <div style={{ minWidth: 0, flex: 1 }}>
-                    <div style={{ fontSize: 13, fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  <div class="transfer-card-main">
+                    <div style={{ fontSize: 13, fontWeight: 500, wordBreak: 'break-word' }}>
                       {r.candidate.releaseName}
                     </div>
-                    <div class="mono" style={{ fontSize: 11, color: colors.textMuted }}>
+                    <div class="mono" style={{ fontSize: 12, color: colors.textMuted }}>
                       {r.candidate.language.toUpperCase()} · {r.candidate.providerId} · {(r.candidate.format ?? 'srt').toUpperCase()}
                       {r.candidate.matchedBy === 'hash' ? ' · Exact hash' : ''}
                     </div>
                   </div>
-                  <button
-                    class="btn btn-primary"
-                    style={{ minHeight: 34, padding: '0 12px', fontSize: 12 }}
-                    disabled={savingId === r.candidate.id}
-                    onClick={() => void saveCandidate(r)}
-                  >
-                    {savingId === r.candidate.id ? 'Saving…' : 'Save'}
-                  </button>
+                  <div class="transfer-card-actions">
+                    <button
+                      class="btn btn-primary btn-sm"
+                      disabled={savingId === r.candidate.id}
+                      onClick={() => void saveCandidate(r)}
+                    >
+                      {savingId === r.candidate.id ? 'Saving' : 'Save'}
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>

@@ -2,7 +2,8 @@ import { useEffect, useState } from 'preact/hooks';
 import { MaglevMark } from './components/MaglevMark.tsx';
 import { PixelIcon, type PixelIconName } from './components/PixelIcon.tsx';
 import { Toast } from './components/Toast.tsx';
-import { EngineProvider } from './context/EngineContext.tsx';
+import { formatSpeed } from './constants/format.ts';
+import { EngineProvider, useEngine } from './context/EngineContext.tsx';
 import { SettingsProvider } from './context/SettingsContext.tsx';
 import { ThemeProvider, useTheme } from './context/ThemeContext.tsx';
 import { AssistantScreen, loadAssistantUiPrefs } from './screens/AssistantScreen.tsx';
@@ -27,8 +28,11 @@ const NAV_ITEMS: { id: TabId; label: string; icon: PixelIconName }[] = [
   { id: 'settings', label: 'Settings', icon: 'tab-settings' },
 ];
 
+const MOBILE_BAR_IDS: readonly TabId[] = ['transfers', 'search', 'feeds', 'browse', 'settings'];
+
 function AppShell() {
   const { colors } = useTheme();
+  const { totalDownBps, totalUpBps } = useEngine();
   const [tab, setTab] = useState<TabId>('transfers');
   const [assistantOn, setAssistantOn] = useState(() => loadAssistantUiPrefs().enabled);
   const feedsBadge = useFeedsNewCount();
@@ -36,14 +40,14 @@ function AppShell() {
   useEffect(() => startFeedsBadge(), []);
 
   const items = NAV_ITEMS.filter((it) => it.id !== 'assistant' || assistantOn);
-
+  const mobileBarItems = NAV_ITEMS.filter((it) => MOBILE_BAR_IDS.includes(it.id));
   const activeTitle = items.find((i) => i.id === tab)?.label ?? 'Transfers';
 
   return (
     <div class="app-shell">
       <aside class="nav-rail" aria-label="Primary navigation">
         <div class="nav-brand">
-          <MaglevMark height={22} />
+          <MaglevMark height={20} />
           <span class="brand-wordmark" style={{ fontSize: 16, color: colors.text }}>MAGLEV</span>
         </div>
         {items.map((item) => (
@@ -61,15 +65,53 @@ function AppShell() {
             {item.id === 'feeds' && feedsBadge > 0 && (
               <span class="nav-badge mono">{feedsBadge > 99 ? '99+' : feedsBadge}</span>
             )}
+            {item.id !== 'feeds' && tab === item.id && <span class="nav-dot" style={{ marginLeft: 'auto' }} />}
           </button>
         ))}
       </aside>
 
       <main class="main-area">
         <header class="top-header">
-          <h1 class="heading" style={{ fontSize: 18 }}>{activeTitle}</h1>
-          <div class="mono" style={{ fontSize: 11, color: colors.textFaint }}>
-            RUST · LIBRQBIT · TAURI
+          <div class="header-title-wrap">
+            <h1 class="heading" style={{ fontSize: 18 }}>{activeTitle}</h1>
+          </div>
+          <div class="header-right">
+            <div class="header-rates mono">
+              <span style={{ color: totalDownBps > 0 ? colors.download : colors.textMuted }}>
+                ↓ {formatSpeed(totalDownBps)}
+              </span>
+              <span style={{ color: totalUpBps > 0 ? colors.upload : colors.textMuted }}>
+                ↑ {formatSpeed(totalUpBps)}
+              </span>
+            </div>
+            <div class="mobile-header-actions">
+              {assistantOn && (
+                <button
+                  class={`icon-btn ${tab === 'assistant' ? 'active' : ''}`}
+                  onClick={() => setTab('assistant')}
+                  aria-label="Assistant"
+                  title="Assistant"
+                >
+                  <PixelIcon
+                    name="tab-assistant"
+                    size={16}
+                    color={tab === 'assistant' ? colors.accentText : colors.textMuted}
+                  />
+                </button>
+              )}
+              <button
+                class={`icon-btn ${tab === 'stats' ? 'active' : ''}`}
+                onClick={() => setTab('stats')}
+                aria-label="Stats"
+                title="Stats"
+              >
+                <PixelIcon
+                  name="bandwidth"
+                  size={16}
+                  color={tab === 'stats' ? colors.accentText : colors.textMuted}
+                />
+              </button>
+            </div>
           </div>
         </header>
 
@@ -89,7 +131,7 @@ function AppShell() {
       </main>
 
       <nav class="tab-bar-mobile" aria-label="Bottom tabs">
-        {items.slice(0, 5).map((item) => (
+        {mobileBarItems.map((item) => (
           <button
             key={item.id}
             class={`tab-mobile-btn ${tab === item.id ? 'active' : ''}`}
@@ -101,6 +143,9 @@ function AppShell() {
               color={tab === item.id ? colors.accentText : colors.textMuted}
             />
             <span>{item.label}</span>
+            {item.id === 'feeds' && feedsBadge > 0 && (
+              <span class="tab-mobile-badge mono">{feedsBadge > 99 ? '99+' : feedsBadge}</span>
+            )}
           </button>
         ))}
       </nav>

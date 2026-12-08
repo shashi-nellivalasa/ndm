@@ -218,14 +218,14 @@ export function BrowserScreen({ active }: { active: boolean }) {
   const isBookmarked = Boolean(activeTab?.url && bookmarks.some((b) => b.url === activeTab.url));
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', gap: 8 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0, gap: 8 }}>
       {/* Tabs strip */}
-      <div style={{ display: 'flex', gap: 6, alignItems: 'center', overflowX: 'auto' }}>
+      <div class="row" style={{ flexWrap: 'nowrap', overflowX: 'auto', paddingBottom: 4 }}>
         {tabs.map((t) => (
           <div
             key={t.id}
-            class={`pill ${t.id === activeTabId ? 'active' : ''}`}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: 6, cursor: 'pointer', maxWidth: 180 }}
+            class={`pill pill-sm ${t.id === activeTabId ? 'active' : ''}`}
+            style={{ cursor: 'pointer', maxWidth: 180, flexShrink: 0 }}
             onClick={() => setActiveTabId(t.id)}
           >
             {t.isPrivate && <PixelIcon name="lock" size={16} />}
@@ -243,75 +243,79 @@ export function BrowserScreen({ active }: { active: boolean }) {
             </button>
           </div>
         ))}
-        <button class="icon-btn" style={{ width: 30, height: 30 }} onClick={() => newTab(false)} title="New tab">
+        <button class="icon-btn" style={{ width: 32, height: 32 }} onClick={() => newTab(false)} title="New tab" aria-label="New tab">
           <PixelIcon name="plus" size={16} />
         </button>
-        <button class="icon-btn" style={{ width: 30, height: 30 }} onClick={() => newTab(true)} title="New private tab">
+        <button class="icon-btn" style={{ width: 32, height: 32 }} onClick={() => newTab(true)} title="New private tab" aria-label="New private tab">
           <PixelIcon name="lock" size={16} />
         </button>
       </div>
 
       {/* Address & toolbar */}
-      <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-        <button
-          class="icon-btn"
-          onClick={() => void invoke('browser_control', { tabId: activeTabId, action: 'back' })}
-          aria-label="Back"
-        >
-          <PixelIcon name="back" size={16} />
-        </button>
-        <button
-          class="icon-btn"
-          onClick={() => void invoke('browser_control', { tabId: activeTabId, action: 'forward' })}
-          aria-label="Forward"
-        >
-          <PixelIcon name="forward" size={16} />
-        </button>
-        <button
-          class="icon-btn"
-          onClick={() => void invoke('browser_control', { tabId: activeTabId, action: 'reload' })}
-          aria-label="Reload"
-        >
-          <PixelIcon name="retry" size={16} />
-        </button>
-        <input
-          class="field mono"
-          style={{ flex: 1, padding: '8px 10px' }}
-          value={address}
-          placeholder="Search or enter address…"
-          onInput={(e) => setAddress((e.target as HTMLInputElement).value)}
-          onKeyDown={(e) => e.key === 'Enter' && void openUrl(address)}
-        />
-        <button class="icon-btn" onClick={toggleBookmark} title="Bookmark">
-          <PixelIcon name="bookmark" size={16} color={isBookmarked ? colors.accentText : colors.textMuted} />
-        </button>
-        <button class="icon-btn" onClick={() => setFindOpen((v) => !v)} title="Find in page">
-          <PixelIcon name="search" size={16} />
-        </button>
-        <button
-          class="btn btn-secondary"
-          style={{ minHeight: 38, padding: '0 10px', fontSize: 12 }}
-          onClick={() => setShowBookmarks((v) => !v)}
-        >
-          Bookmarks ({bookmarks.length})
-        </button>
-        <button
-          class="btn btn-primary"
-          style={{ minHeight: 38, padding: '0 12px', fontSize: 12 }}
-          onClick={() => setShowTray((v) => !v)}
-        >
-          <PixelIcon name="download" size={16} /> Files ({found.length})
-        </button>
-        <span class="pill mono" title="Blocked ads & trackers">
-          <PixelIcon name="shield" size={16} color={colors.success} /> {blockedCount}
-        </span>
+      <div class="browser-toolbar">
+        <div class="browser-toolbar-top">
+          <button
+            class="icon-btn"
+            onClick={() => void invoke('browser_control', { tabId: activeTabId, action: 'back' })}
+            aria-label="Back"
+          >
+            <PixelIcon name="back" size={16} />
+          </button>
+          <button
+            class="icon-btn"
+            onClick={() => void invoke('browser_control', { tabId: activeTabId, action: 'forward' })}
+            aria-label="Forward"
+          >
+            <PixelIcon name="forward" size={16} />
+          </button>
+          <button
+            class="icon-btn"
+            onClick={() => void invoke('browser_control', { tabId: activeTabId, action: 'reload' })}
+            aria-label="Reload"
+          >
+            <PixelIcon name="retry" size={16} />
+          </button>
+          <input
+            class="field mono"
+            style={{ flex: 1 }}
+            value={address}
+            placeholder="Search or enter URL"
+            onInput={(e) => setAddress((e.target as HTMLInputElement).value)}
+            onKeyDown={(e) => e.key === 'Enter' && void openUrl(address)}
+          />
+        </div>
+        <div class="browser-toolbar-actions">
+          <button class="icon-btn" onClick={toggleBookmark} title="Bookmark" aria-label="Bookmark">
+            <PixelIcon name="bookmark" size={16} color={isBookmarked ? colors.accentText : colors.textMuted} />
+          </button>
+          <button class="icon-btn" onClick={() => setFindOpen((v) => !v)} title="Find on page" aria-label="Find on page">
+            <PixelIcon name="search" size={16} />
+          </button>
+          <button
+            class="btn btn-secondary btn-sm"
+            onClick={() => setShowBookmarks((v) => !v)}
+          >
+            Bookmarks ({bookmarks.length})
+          </button>
+          <span class="pill pill-sm mono" title="Blocked ads and trackers">
+            <PixelIcon name="shield" size={16} color={colors.success} /> {blockedCount}
+          </span>
+          <button
+            class="btn btn-primary btn-sm"
+            style={{ marginLeft: 'auto' }}
+            onClick={() => setShowTray((v) => !v)}
+          >
+            <PixelIcon name="download" size={16} /> Files ({found.length})
+          </button>
+        </div>
       </div>
 
       {findOpen && (
-        <div style={{ display: 'flex', gap: 6 }}>
+        <div class="row">
           <input
             class="field"
-            placeholder="Find on page…"
+            style={{ flex: 1 }}
+            placeholder="Find on page"
             value={findText}
             onInput={(e) => setFindText((e.target as HTMLInputElement).value)}
             onKeyDown={(e) =>
@@ -320,7 +324,7 @@ export function BrowserScreen({ active }: { active: boolean }) {
             }
           />
           <button
-            class="btn btn-secondary"
+            class="btn btn-secondary btn-sm"
             onClick={() => void invoke('browser_control', { tabId: activeTabId, action: 'find', query: findText })}
           >
             Find
@@ -329,25 +333,26 @@ export function BrowserScreen({ active }: { active: boolean }) {
       )}
 
       {popup && (
-        <div class="banner" style={{ marginBottom: 0 }}>
+        <div class="banner">
           <PixelIcon name="shield" size={16} color={colors.warning} />
-          <span style={{ flex: 1, fontSize: 12 }} class="mono">
+          <span style={{ flex: 1, minWidth: 160, fontSize: 12, wordBreak: 'break-all' }} class="mono">
             Blocked pop-up: {popup.url}
           </span>
-          <button
-            class="btn btn-secondary"
-            style={{ minHeight: 30, padding: '0 10px', fontSize: 12 }}
-            onClick={() => {
-              const u = popup.url;
-              setPopup(null);
-              newTab(activeTab.isPrivate, u);
-            }}
-          >
-            Open tab
-          </button>
-          <button class="icon-btn" onClick={() => setPopup(null)}>
-            <PixelIcon name="close" size={16} />
-          </button>
+          <div class="row">
+            <button
+              class="btn btn-secondary btn-sm"
+              onClick={() => {
+                const u = popup.url;
+                setPopup(null);
+                newTab(activeTab.isPrivate, u);
+              }}
+            >
+              Open tab
+            </button>
+            <button class="icon-btn" onClick={() => setPopup(null)} aria-label="Dismiss popup notice">
+              <PixelIcon name="close" size={16} />
+            </button>
+          </div>
         </div>
       )}
 
@@ -355,13 +360,13 @@ export function BrowserScreen({ active }: { active: boolean }) {
       <div
         ref={viewportRef}
         class="card"
-        style={{ flex: 1, minHeight: 280, padding: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}
+        style={{ flex: 1, minHeight: 240, padding: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}
       >
         {showTray ? (
-          <div style={{ padding: 16, overflowY: 'auto', flex: 1, display: 'flex', flexDirection: 'column', gap: 8 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div class="stack-sm" style={{ padding: 16, overflowY: 'auto', flex: 1 }}>
+            <div class="row-between">
               <h3 class="heading" style={{ fontSize: 15 }}>Detected streams and files</h3>
-              <button class="btn btn-ghost" onClick={() => setShowTray(false)}>Back to page</button>
+              <button class="btn btn-ghost btn-sm" onClick={() => setShowTray(false)}>Back to page</button>
             </div>
             {found.length === 0 ? (
               <div style={{ color: colors.textMuted, fontSize: 13 }}>
@@ -369,49 +374,51 @@ export function BrowserScreen({ active }: { active: boolean }) {
               </div>
             ) : (
               found.map((f) => (
-                <div key={f.id} class="card" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
-                  <div style={{ minWidth: 0, flex: 1 }}>
-                    <div class="mono" style={{ fontSize: 12, fontWeight: 600 }}>{f.kind.toUpperCase()}</div>
+                <div key={f.id} class="card-compact transfer-card">
+                  <div class="transfer-card-main">
+                    <div class="mono" style={{ fontSize: 12, fontWeight: 500 }}>{f.kind.toUpperCase()}</div>
                     <div class="mono" style={{ fontSize: 12, color: colors.textMuted, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                       {f.url}
                     </div>
                   </div>
-                  <button
-                    class="btn btn-primary"
-                    style={{ minHeight: 34, padding: '0 12px', fontSize: 12 }}
-                    onClick={() =>
-                      setAddTarget({
-                        url: f.url,
-                        mode: f.kind === 'hls' || f.kind === 'dash' ? 'stream' : f.kind === 'torrent' ? 'torrent' : 'link',
-                      })
-                    }
-                  >
-                    Download
-                  </button>
+                  <div class="transfer-card-actions">
+                    <button
+                      class="btn btn-primary btn-sm"
+                      onClick={() =>
+                        setAddTarget({
+                          url: f.url,
+                          mode: f.kind === 'hls' || f.kind === 'dash' ? 'stream' : f.kind === 'torrent' ? 'torrent' : 'link',
+                        })
+                      }
+                    >
+                      Download
+                    </button>
+                  </div>
                 </div>
               ))
             )}
           </div>
         ) : showBookmarks ? (
-          <div style={{ padding: 16, overflowY: 'auto', flex: 1, display: 'flex', flexDirection: 'column', gap: 8 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div class="stack-sm" style={{ padding: 16, overflowY: 'auto', flex: 1 }}>
+            <div class="row-between">
               <h3 class="heading" style={{ fontSize: 15 }}>Bookmarks</h3>
-              <button class="btn btn-ghost" onClick={() => setShowBookmarks(false)}>Back to page</button>
+              <button class="btn btn-ghost btn-sm" onClick={() => setShowBookmarks(false)}>Back to page</button>
             </div>
             {bookmarks.map((b) => (
-              <div key={b.id} class="card row-interactive" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div key={b.id} class="card-compact row-interactive row-between">
                 <button
-                  style={{ textAlign: 'left', flex: 1 }}
+                  style={{ textAlign: 'left', flex: 1, minWidth: 0 }}
                   onClick={() => {
                     setShowBookmarks(false);
                     void openUrl(b.url);
                   }}
                 >
-                  <div style={{ fontWeight: 600 }}>{b.title}</div>
-                  <div class="mono" style={{ fontSize: 11, color: colors.textMuted }}>{b.url}</div>
+                  <div style={{ fontWeight: 500, wordBreak: 'break-word' }}>{b.title}</div>
+                  <div class="mono" style={{ fontSize: 12, color: colors.textMuted, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{b.url}</div>
                 </button>
                 <button
                   class="icon-btn"
+                  aria-label="Delete bookmark"
                   onClick={() => {
                     const next = bookmarks.filter((x) => x.id !== b.id);
                     setBookmarks(next);
@@ -424,20 +431,20 @@ export function BrowserScreen({ active }: { active: boolean }) {
             ))}
           </div>
         ) : !activeTab?.url ? (
-          <div style={{ padding: 28, display: 'flex', flexDirection: 'column', gap: 14, alignItems: 'center', justifyContent: 'center', flex: 1 }}>
+          <div class="stack-md" style={{ padding: 24, alignItems: 'center', justifyContent: 'center', flex: 1 }}>
             <PixelIcon name="browser" size={48} color={colors.accentText} />
-            <div class="heading" style={{ fontSize: 18 }}>Ad-blocking browser</div>
+            <div class="heading" style={{ fontSize: 16 }}>Ad-blocking browser</div>
             <div style={{ color: colors.textMuted, maxWidth: 420, textAlign: 'center' }}>
               Blocks ads and trackers using Maglev filter rules, holds pop-ups, and captures HLS/DASH video streams and direct file links.
             </div>
-            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', justifyContent: 'center' }}>
+            <div class="row" style={{ justifyContent: 'center' }}>
               {[
                 { label: 'DuckDuckGo', url: 'https://duckduckgo.com' },
                 { label: 'Internet Archive', url: 'https://archive.org' },
                 { label: 'Linux Tracker', url: 'https://linuxtracker.org' },
                 { label: 'GitHub', url: 'https://github.com' },
               ].map((s) => (
-                <button key={s.url} class="btn btn-secondary" onClick={() => void openUrl(s.url)}>
+                <button key={s.url} class="btn btn-secondary btn-sm" onClick={() => void openUrl(s.url)}>
                   {s.label}
                 </button>
               ))}
@@ -445,7 +452,7 @@ export function BrowserScreen({ active }: { active: boolean }) {
           </div>
         ) : (
           <div style={{ padding: 20, color: colors.textMuted, fontSize: 13 }}>
-            Loading <span class="mono">{activeTab.url}</span>…
+            Loading <span class="mono">{activeTab.url}</span>
           </div>
         )}
       </div>

@@ -368,10 +368,10 @@ export function AddModal({ initialInput = '', initialMode = 'auto', onClose }: A
               class="field mono"
               rows={3}
               value={input}
-              placeholder="Paste magnet link, http(s) file, .m3u8/.mpd stream, or YouTube/X/Instagram link…"
+              placeholder="Paste magnet link, file URL, or stream URL"
               onInput={(e) => setInput((e.target as HTMLTextAreaElement).value)}
             />
-            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <div class="row">
               <button class="btn btn-secondary" onClick={pickTorrentFile} disabled={busy}>
                 <PixelIcon name="file" size={16} />
                 Pick .torrent file
@@ -401,7 +401,7 @@ export function AddModal({ initialInput = '', initialMode = 'auto', onClose }: A
               </button>
             </div>
             {error && <div style={{ color: colors.danger, fontSize: 13 }}>{error}</div>}
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
+            <div class="row" style={{ justifyContent: 'flex-end' }}>
               <button class="btn btn-ghost" onClick={onClose}>
                 Cancel
               </button>
@@ -410,7 +410,7 @@ export function AddModal({ initialInput = '', initialMode = 'auto', onClose }: A
                 disabled={busy || !input.trim()}
                 onClick={() => void inspectInput(input)}
               >
-                {busy ? 'Checking…' : 'Continue'}
+                {busy ? 'Checking' : 'Continue'}
               </button>
             </div>
           </>
@@ -440,38 +440,27 @@ export function AddModal({ initialInput = '', initialMode = 'auto', onClose }: A
               </div>
             )}
 
-            <div style={{ maxHeight: 220, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 6 }}>
+            <div class="stack-xs" style={{ maxHeight: 220, overflowY: 'auto' }}>
               {meta.files.map((f) => {
                 const p = priorities[f.index] ?? 'normal';
                 return (
-                  <div
-                    key={f.index}
-                    class="card"
-                    style={{
-                      padding: '8px 10px',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      gap: 10,
-                    }}
-                  >
-                    <div style={{ minWidth: 0, flex: 1 }}>
-                      <div class="mono" style={{ fontSize: 12, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  <div key={f.index} class="card-compact transfer-card">
+                    <div class="transfer-card-main">
+                      <div class="mono" style={{ fontSize: 12, wordBreak: 'break-word' }}>
                         {f.path}
                       </div>
-                      <div class="mono" style={{ fontSize: 11, color: colors.textMuted }}>
+                      <div class="mono" style={{ fontSize: 12, color: colors.textMuted }}>
                         {formatBytes(f.length)}
                       </div>
                     </div>
-                    <div style={{ display: 'flex', gap: 4 }}>
+                    <div class="transfer-card-actions" style={{ gap: 4 }}>
                       {(['first', 'normal', 'skip'] as FilePriority[]).map((opt) => (
                         <button
                           key={opt}
-                          class={`pill ${p === opt ? 'active' : ''}`}
-                          style={{ padding: '3px 8px', fontSize: 11 }}
+                          class={`pill pill-sm ${p === opt ? 'active' : ''}`}
                           onClick={() => setPriorities((prev) => ({ ...prev, [f.index]: opt }))}
                         >
-                          {opt}
+                          {opt.charAt(0).toUpperCase() + opt.slice(1)}
                         </button>
                       ))}
                     </div>
@@ -594,7 +583,7 @@ export function AddModal({ initialInput = '', initialMode = 'auto', onClose }: A
                 <div style={{ fontSize: 12, color: colors.textMuted, marginTop: 2 }}>{ytInfo.uploader}</div>
               )}
             </div>
-            <div style={{ display: 'flex', gap: 8 }}>
+            <div class="row">
               <button
                 class={`pill ${!audioOnlyFormat ? 'active' : ''}`}
                 onClick={() => setAudioOnlyFormat(null)}
@@ -667,17 +656,17 @@ function SaveDestinationBar({
 }) {
   const { colors } = useTheme();
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-        <div style={{ minWidth: 0 }}>
-          <div style={{ fontSize: 12, color: colors.textMuted }}>
-            Save to: <span class="mono" style={{ color: colors.text }}>{sortFolder ? `${folder}/${sortFolder}` : folder}</span>
+    <div class="stack-sm">
+      <div class="row-between">
+        <div style={{ minWidth: 0, flex: '1 1 200px' }}>
+          <div style={{ fontSize: 12, color: colors.textMuted, wordBreak: 'break-all' }}>
+            Save to <span class="mono" style={{ color: colors.text }}>{sortFolder ? `${folder}/${sortFolder}` : folder}</span>
           </div>
           {admission && (
             <div
               class="mono"
               style={{
-                fontSize: 11,
+                fontSize: 12,
                 color:
                   admission.result === 'DoesntFit'
                     ? colors.danger
@@ -692,11 +681,11 @@ function SaveDestinationBar({
             </div>
           )}
         </div>
-        <button class="btn btn-secondary" style={{ minHeight: 32, padding: '0 10px', fontSize: 12 }} onClick={onPickFolder}>
+        <button class="btn btn-secondary btn-sm" onClick={onPickFolder}>
           Change folder
         </button>
       </div>
-      <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, cursor: 'pointer' }}>
+      <label class="row" style={{ fontSize: 13, cursor: 'pointer' }}>
         <input type="checkbox" checked={addPaused} onChange={onTogglePaused} />
         Add paused
       </label>

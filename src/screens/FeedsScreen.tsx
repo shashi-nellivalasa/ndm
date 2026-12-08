@@ -163,19 +163,19 @@ export function FeedsScreen() {
   }
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-      <div class="card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+    <div class="stack-lg">
+      <div class="card stack-md">
+        <div class="row">
           <input
             class="field"
-            style={{ flex: 2, minWidth: 200 }}
-            placeholder="RSS or Atom feed URL (https://…)"
+            style={{ flex: '2 1 200px' }}
+            placeholder="RSS or Atom feed URL"
             value={feedUrl}
             onInput={(e) => setFeedUrl((e.target as HTMLInputElement).value)}
           />
           <input
             class="field"
-            style={{ flex: 1, minWidth: 140 }}
+            style={{ flex: '1 1 140px' }}
             placeholder="Label (optional)"
             value={feedName}
             onInput={(e) => setFeedName((e.target as HTMLInputElement).value)}
@@ -184,7 +184,7 @@ export function FeedsScreen() {
             <PixelIcon name="plus" size={16} /> Follow feed
           </button>
           <button class="btn btn-secondary" onClick={() => void refreshAll()} disabled={loading || feeds.length === 0}>
-            <PixelIcon name="retry" size={16} /> {loading ? 'Checking…' : 'Check now'}
+            <PixelIcon name="retry" size={16} /> {loading ? 'Checking' : 'Check now'}
           </button>
           <button class="btn btn-secondary" onClick={() => setRuleOpen((v) => !v)}>
             <PixelIcon name="rule" size={16} /> Auto rules ({rules.length})
@@ -192,9 +192,9 @@ export function FeedsScreen() {
         </div>
 
         {feeds.length > 0 && (
-          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+          <div class="row">
             {feeds.map((f) => (
-              <span key={f.id} class="pill" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+              <span key={f.id} class="pill pill-sm">
                 {f.name}
                 <button onClick={() => removeFeed(f.id)} aria-label={`Unfollow ${f.name}`}>
                   <PixelIcon name="close" size={16} color={colors.textMuted} />
@@ -206,33 +206,33 @@ export function FeedsScreen() {
       </div>
 
       {ruleOpen && (
-        <div class="card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+        <div class="card stack-md">
           <div class="heading" style={{ fontSize: 15 }}>Auto-download rules</div>
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <div class="row">
             <input
               class="field"
-              style={{ flex: 1, minWidth: 120 }}
+              style={{ flex: '1 1 120px' }}
               placeholder="Rule name"
               value={ruleName}
               onInput={(e) => setRuleName((e.target as HTMLInputElement).value)}
             />
             <input
               class="field"
-              style={{ flex: 1, minWidth: 160 }}
+              style={{ flex: '1 1 160px' }}
               placeholder="Include words or /regex/"
               value={ruleInclude}
               onInput={(e) => setRuleInclude((e.target as HTMLInputElement).value)}
             />
             <input
               class="field"
-              style={{ flex: 1, minWidth: 140 }}
+              style={{ flex: '1 1 140px' }}
               placeholder="Exclude words"
               value={ruleExclude}
               onInput={(e) => setRuleExclude((e.target as HTMLInputElement).value)}
             />
             <select
               class="field"
-              style={{ width: 150 }}
+              style={{ flex: '1 1 150px', maxWidth: 200 }}
               value={ruleEpisodes}
               onChange={(e) => setRuleEpisodes((e.target as HTMLSelectElement).value as 'all' | 'new_only')}
             >
@@ -242,9 +242,9 @@ export function FeedsScreen() {
             <button class="btn btn-primary" onClick={addRule}>Save rule</button>
           </div>
           {rules.map((r) => (
-            <div key={r.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 13 }}>
-              <span>
-                <strong>{r.name}</strong> · include: <span class="mono">{r.include}</span>
+            <div key={r.id} class="row-between" style={{ fontSize: 13 }}>
+              <span style={{ minWidth: 0, flex: 1 }}>
+                <span style={{ fontWeight: 500 }}>{r.name}</span> · include: <span class="mono">{r.include}</span>
                 {r.exclude ? ` · exclude: ${r.exclude}` : ''} ({r.episodes})
               </span>
               <button class="icon-btn" onClick={() => deleteRule(r.id)} aria-label="Delete rule">
@@ -256,36 +256,37 @@ export function FeedsScreen() {
       )}
 
       {feeds.length === 0 ? (
-        <div class="card" style={{ textAlign: 'center', padding: '42px 20px', color: colors.textMuted }}>
+        <div class="card" style={{ textAlign: 'center', padding: '40px 20px', color: colors.textMuted }}>
           Follow an RSS or Atom torrent feed to track releases and auto-download matching episodes.
         </div>
       ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+        <div class="stack-sm">
           {items.map((it) => (
-            <div key={`${it.feedId}:${it.id}`} class="card" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
-              <div style={{ minWidth: 0, flex: 1 }}>
-                <div style={{ fontWeight: 600 }}>{it.title}</div>
+            <div key={`${it.feedId}:${it.id}`} class="card transfer-card">
+              <div class="transfer-card-main">
+                <div style={{ fontWeight: 500, wordBreak: 'break-word' }}>{it.title}</div>
                 <div class="mono" style={{ fontSize: 12, color: colors.textMuted }}>
                   {it.sizeBytes ? formatBytes(it.sizeBytes) : 'Unknown size'}
                   {it.publishedAt ? ` · ${new Date(it.publishedAt).toLocaleDateString()}` : ''}
                 </div>
               </div>
               {it.source && (
-                <button
-                  class="btn btn-primary"
-                  style={{ minHeight: 34, padding: '0 12px', fontSize: 12 }}
-                  onClick={async () => {
-                    const r = await maglevBridge.addTorrent(it.source!, { sort: settings.storage.sortByType.enabled });
-                    if (r.ok) {
-                      showNotice(`Added ${it.title}.`, { tone: 'success' });
-                      void refreshNow();
-                    } else {
-                      showNotice(r.debugMessage || "Couldn't add item.", { tone: 'danger' });
-                    }
-                  }}
-                >
-                  <PixelIcon name="download" size={16} /> Add
-                </button>
+                <div class="transfer-card-actions">
+                  <button
+                    class="btn btn-primary btn-sm"
+                    onClick={async () => {
+                      const r = await maglevBridge.addTorrent(it.source!, { sort: settings.storage.sortByType.enabled });
+                      if (r.ok) {
+                        showNotice(`Added ${it.title}.`, { tone: 'success' });
+                        void refreshNow();
+                      } else {
+                        showNotice(r.debugMessage || "Couldn't add item.", { tone: 'danger' });
+                      }
+                    }}
+                  >
+                    <PixelIcon name="download" size={16} /> Add
+                  </button>
+                </div>
               )}
             </div>
           ))}

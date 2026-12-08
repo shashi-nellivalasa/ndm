@@ -119,6 +119,7 @@ jobs:
           if [ ! -d "src-tauri/gen/android" ]; then
             npx tauri android init --ci --skip-targets-install
           fi
+          node scripts/patch-android-insets.mjs
 
       - name: Build Android APK
         env:
