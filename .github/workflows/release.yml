@@ -1,0 +1,217 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag name (e.g. v1.0)'
+        required: false
+        default: 'v1.0'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  NDK_VERSION: '27.2.12479018'
+  ANDROID_PLATFORM: 'android-35'
+  ANDROID_BUILD_TOOLS: '35.0.0'
+
+jobs:
+  release-android:
+    name: Build & Publish Android Release
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Resolve release tag
+        id: meta
+        env:
+          DISPATCH_TAG: ${{ inputs.tag }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ] && [ -n "${DISPATCH_TAG:-}" ]; then
+            TAG="${DISPATCH_TAG}"
+          fi
+          case "$TAG" in
+            v*) ;;
+            *)
+              echo "::error::Release workflow must run for a v* tag (got '$TAG')."
+              exit 1
+              ;;
+          esac
+          SAFE_TAG="$(printf '%s' "$TAG" | tr -cd 'A-Za-z0-9._-')"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "safe_tag=$SAFE_TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: TypeScript typecheck
+        run: npx tsc --noEmit
+
+      - name: Setup Java (JDK 17)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
+      - name: Install Android SDK packages & NDK
+        run: |
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          sdkmanager \
+            "platform-tools" \
+            "platforms;android-34" \
+            "platforms;${{ env.ANDROID_PLATFORM }}" \
+            "build-tools;34.0.0" \
+            "build-tools;${{ env.ANDROID_BUILD_TOOLS }}" \
+            "ndk;${{ env.NDK_VERSION }}"
+          echo "NDK_HOME=${ANDROID_HOME}/ndk/${{ env.NDK_VERSION }}" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_HOME=${ANDROID_HOME}/ndk/${{ env.NDK_VERSION }}" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=${ANDROID_HOME}" >> "$GITHUB_ENV"
+          echo "${ANDROID_HOME}/build-tools/${{ env.ANDROID_BUILD_TOOLS }}" >> "$GITHUB_PATH"
+
+      - name: Setup Rust toolchain (Android targets)
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
+          targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
+
+      - name: Cache Cargo build
+        uses: Swatinem/rust-cache@v2
+        with:
+          prefix-key: android-v1
+          save-if: true
+
+      - name: Cache Gradle packages
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('src-tauri/tauri.conf.json', 'package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
+
+      - name: Initialize Tauri Android project
+        run: |
+          if [ ! -d "src-tauri/gen/android" ]; then
+            npx tauri android init --ci --skip-targets-install
+          fi
+
+      - name: Build Android APK
+        env:
+          # Android 15 requires 16 KB ELF page alignment for native .so libraries.
+          CARGO_TARGET_AARCH64_LINUX_ANDROID_RUSTFLAGS: '-C link-arg=-Wl,-z,max-page-size=16384'
+          CARGO_TARGET_ARMV7_LINUX_ANDROIDEABI_RUSTFLAGS: '-C link-arg=-Wl,-z,max-page-size=16384'
+          CARGO_TARGET_X86_64_LINUX_ANDROID_RUSTFLAGS: '-C link-arg=-Wl,-z,max-page-size=16384'
+          GRADLE_OPTS: '-Dorg.gradle.jvmargs=-Xmx3g -XX:MaxMetaspaceSize=512m -Dorg.gradle.daemon=false'
+        run: |
+          npx tauri android build --apk --ci \
+            --target aarch64 \
+            --target armv7 \
+            --target x86_64
+
+      - name: Sign & package release APK
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          SAFE_TAG: ${{ steps.meta.outputs.safe_tag }}
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          APK_IN="$(find src-tauri/gen/android/app/build/outputs/apk -type f -name '*release*.apk' | head -n 1)"
+          if [ -z "$APK_IN" ]; then
+            APK_IN="$(find src-tauri/gen/android/app/build/outputs/apk -type f -name '*.apk' | head -n 1)"
+          fi
+          if [ -z "$APK_IN" ] || [ ! -f "$APK_IN" ]; then
+            echo "No APK found under src-tauri/gen/android/app/build/outputs/apk"
+            exit 1
+          fi
+
+          OUT_APK="out/Maglev-${SAFE_TAG}-android.apk"
+
+          if [ -n "$KEYSTORE_B64" ]; then
+            printf '%s' "$KEYSTORE_B64" | base64 -d > "${RUNNER_TEMP}/release.keystore"
+            KS="${RUNNER_TEMP}/release.keystore"
+          else
+            keytool -genkeypair -v \
+              -keystore "${RUNNER_TEMP}/debug.keystore" \
+              -storepass android \
+              -alias androiddebugkey \
+              -keypass android \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=Maglev,O=Maglev,C=US"
+            KS="${RUNNER_TEMP}/debug.keystore"
+            KEYSTORE_PASS="android"
+            KEY_ALIAS="androiddebugkey"
+            KEY_PASS="android"
+          fi
+
+          if zipalign -c -p 4 "$APK_IN" >/dev/null 2>&1; then
+            cp "$APK_IN" "${RUNNER_TEMP}/aligned.apk"
+          else
+            zipalign -f -p 4 "$APK_IN" "${RUNNER_TEMP}/aligned.apk"
+          fi
+
+          apksigner sign \
+            --ks "$KS" \
+            --ks-key-alias "$KEY_ALIAS" \
+            --ks-pass "pass:${KEYSTORE_PASS}" \
+            --key-pass "pass:${KEY_PASS}" \
+            --out "$OUT_APK" \
+            "${RUNNER_TEMP}/aligned.apk"
+
+          apksigner verify --print-certs "$OUT_APK"
+          (cd out && sha256sum "Maglev-${SAFE_TAG}-android.apk" > SHA256SUMS.txt)
+          ls -lh out/
+
+      - name: Upload release workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: maglev-release-${{ steps.meta.outputs.safe_tag }}
+          path: out/*
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          SAFE_TAG: ${{ steps.meta.outputs.safe_tag }}
+        run: |
+          set -euo pipefail
+          NOTES="Universal Android APK (\`arm64-v8a\`, \`armeabi-v7a\`, \`x86_64\`) built from \`${TAG}\`."
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" out/* --clobber
+          else
+            gh release create "$TAG" out/* \
+              --title "Maglev ${TAG}" \
+              --notes "$NOTES" \
+              --generate-notes
+          fi
